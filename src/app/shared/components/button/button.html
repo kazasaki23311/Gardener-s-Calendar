@@ -1,0 +1,11 @@
+<button
+  [class]="buttonClass()"
+  [class.active]="active"
+  [class.active-water]="active && activeType === 'water'"
+  [class.active-fert]="active && activeType === 'fert'"
+  [class.full-width]="fullWidth"
+  [type]="type_button"
+  [routerLink]="routerLink"
+  [disabled]="disabled"
+  (click)="onClick.emit()">{{title}}
+</button>

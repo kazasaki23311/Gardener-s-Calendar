@@ -1,0 +1,49 @@
+<div class="calendar-wrapper">
+  <div class="calendar-header">
+    <div class="current-month">
+      <h3>{{ monthName() }}</h3>
+    </div>
+    <div class="calendar-controls">
+      <main-button [title]="'Сегодня'" [type_css]="'nav'" (onClick)="goToToday()"></main-button>
+      <div class="arrows">
+        <main-button [title]="'<'" [type_css]="'nav'" (onClick)="prevMonth()"></main-button>
+        <main-button [title]="'>'" [type_css]="'nav'" (onClick)="nextMonth()"></main-button>
+      </div>
+    </div>
+  </div>
+
+  <div class="weekdays">
+    @for (day of weekDays; track $index) {
+      <div>{{ day }}</div>
+    }
+  </div>
+
+  <div class="calendar-grid">
+    @for (day of daysInMonth(); track $index) {
+      <div class="day"
+           [class.empty]="day === null"
+           [class.weekend]="isWeekend(day)"
+           [class.today]="isToday(day)"
+           [class.selected]="day !== null && selectedDay() === day"
+           (click)="onDayClick(day)">
+        @if (day !== null) {
+          <span class="day-number">{{ day }}</span>
+          <div class="event-dots">
+            @if (dayViews()[day].watered.length > 0) {
+              <div class="dot watered" [title]="getEventTitle('Полив', dayViews()[day].watered)"></div>
+            }
+            @if (dayViews()[day].fertilized.length > 0) {
+              <div class="dot fertilized" [title]="getEventTitle('Удобрение', dayViews()[day].fertilized)"></div>
+            }
+            @if (dayViews()[day].planted.length > 0) {
+              <div class="dot planted" [title]="getEventTitle('Посадка', dayViews()[day].planted)"></div>
+            }
+            @if (dayViews()[day].harvested.length > 0) {
+              <div class="dot harvested" [title]="getEventTitle('Сбор урожая', dayViews()[day].harvested)"></div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

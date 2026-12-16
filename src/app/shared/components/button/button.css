@@ -1,0 +1,145 @@
+button {
+  height: 42px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.btn-standart {
+  background-color: #EA9CAF;
+}
+
+.btn-standart:hover {
+  background-color: #da2e69;
+}
+
+.btn-auth {
+  background-color: #D56989;
+  color: #fff;
+}
+
+.btn-auth:hover {
+  background-color: #da2e69;
+}
+
+.btn-nav {
+  background-color: #F9D1D9;
+  border: 1px solid #ddd;
+  color: #333;
+}
+
+.btn-nav:hover {
+  background-color: #f6bccb;
+}
+
+.btn-logout {
+  background-color: #4a4344;
+  color: #fff;
+}
+
+.btn-logout:hover {
+  background-color: #3e3a3a;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.btn-round {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  color: #555;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  line-height: 1;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.btn-round:hover {
+  background-color: #f7f7f7;
+  border-color: #ccc;
+  transform: scale(1.08);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.btn-round:active {
+  transform: scale(0.96);
+}
+
+.btn-round.active-water {
+  background: #e3f2fd;
+  border-color: #90caf9;
+  color: #1976d2;
+}
+
+.btn-round.active-fert {
+  background: #e8f5e9;
+  border-color: #a5d6a7;
+  color: #388e3c;
+}
+
+.btn-round.delete {
+  background: #ffebee;
+  border-color: #ffcdd2;
+}
+
+.btn-round.delete:hover {
+  background: #ffcdd2;
+}
+
+.action-body .btn-standart {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+
+@media (max-width: 768px) {
+  button {
+    height: 38px;
+    padding: 0 15px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  button {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+    border-radius: 5px;
+  }
+
+  button:hover {
+    transform: scale(1.03);
+  }
+}
+
+@media (max-width: 360px) {
+  button {
+    height: 30px;
+    padding: 0 8px;
+    font-size: 12px;
+    border-radius: 4px;
+  }
+}

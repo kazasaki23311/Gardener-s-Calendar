@@ -1,0 +1,33 @@
+<header class="header">
+  <div class="header-title">Календарь садовода</div>
+
+  <div class="header-auth">
+    @if (authService.currentUser$ | async; as user) {
+      <span class="user-info">👤 {{ user.name }}</span>
+      <main-button [title]="'Выйти'" (onClick)="logout()"></main-button>
+      <main-button [title]="'Личный кабинет'" [type_css]="'auth'" [routerLink]="'/personal-account'"></main-button>
+    } @else {
+      <main-button [title]="'Войти'" [routerLink]="'/auth/login'"></main-button>
+      <main-button [title]="'Личный кабинет'" [type_css]="'auth'" (onClick)="openModal()"></main-button>
+    }
+  </div>
+</header>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">
+  <div class="team">
+    <h4>Никашина Юлия 25-ИСТ-1-2</h4>
+    <p>Контакт: julia.nikashina23311{{'@'}}yandex.ru</p>
+  </div>
+</footer>
+
+@if (isModalOpen) {
+  <app-modal
+    title="Требуется вход"
+    message="Чтобы попасть в личный кабинет, вам нужно войти в аккаунт или зарегистрироваться."
+    (close)="closeModal()">
+  </app-modal>
+}

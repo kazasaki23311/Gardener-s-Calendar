@@ -1,0 +1,71 @@
+import { Component, input, output, computed } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { Button } from '../../shared/components/button/button';
+import { DayEvents, Plant, UserPlant } from '../../shared/interfaces/interfaces';
+
+@Component({
+  imports: [DatePipe, Button],
+  selector: 'block-action',
+  styleUrl: './block-action.css',
+  templateUrl: './block-action.html',
+})
+export class BlockAction {
+  selectedDate = input.required<Date>();
+  userPlants = input<UserPlant[]>([]);
+  plantsCatalog = input<Record<string, Plant>>({});
+  currentEvents = input<DayEvents>({ watered: [], fertilized: [] });
+  plans = input<{ watering: string[], fertilizing: string[], harvest: string[] }>({ watering: [], fertilizing: [], harvest: [] });
+
+  close = output<void>();
+  actionToggled = output<{ plantId: string; action: 'watered' | 'fertilized'; on: boolean }>();
+  plantDeleted = output<{ plantId: string; plantedAt: string }>();
+  openAddModal = output<void>();
+
+  isSelected(plantId: string, action: 'watered' | 'fertilized'): boolean {
+    return this.currentEvents()[action]?.includes(plantId) ?? false;
+  }
+
+  toggle(plantId: string, action: 'watered' | 'fertilized') {
+    const currentlyOn = this.isSelected(plantId, action);
+    this.actionToggled.emit({ plantId, action, on: !currentlyOn });
+  }
+
+  visiblePlants = computed(() => {
+    return this.userPlants().filter(up => this.canEdit(up.plantedAt));
+  });
+
+  canEdit(plantedAt: string): boolean {
+    const sel = this.selectedDate();
+    if (!sel) return false;
+    const y = sel.getFullYear();
+    const m = (sel.getMonth() + 1).toString().padStart(2, '0');
+    const d = sel.getDate().toString().padStart(2, '0');
+    const dateStr = `${y}-${m}-${d}`;
+
+    return dateStr >= plantedAt.split('T')[0];
+  }
+
+  onDelete(plantId: string, plantedAt: string, plantName: string) {
+    const confirmed = confirm(`Удалить "${plantName}" (посажено ${plantedAt})? Все события тоже удалятся.`);
+    if (confirmed) {
+      this.plantDeleted.emit({ plantId, plantedAt });
+    }
+  }
+
+  onOpenAdd() {
+    this.openAddModal.emit();
+  }
+
+  onClose() {
+    this.close.emit();
+  }
+
+  getPlantName(id: string): string {
+    return this.plantsCatalog()[id]?.name ?? id;
+  }
+
+  getPlantNames(ids: string[]): string {
+    const uniqueIds = [...new Set(ids)];
+    return uniqueIds.map(id => this.getPlantName(id)).join(', ');
+  }
+}

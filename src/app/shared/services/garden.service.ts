@@ -1,0 +1,24 @@
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Plant, User } from '../interfaces/interfaces';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class GardenService {
+  private http = inject(HttpClient);
+  private apiUrl = 'http://localhost:3000';
+
+  getPlants(): Observable<Plant[]> {
+    return this.http.get<Plant[]>(`${this.apiUrl}/plants`);
+  }
+
+  getUser(userId: string): Observable<User> {
+    return this.http.get<User>(`${this.apiUrl}/users/${userId}`);
+  }
+
+  updateUser(userId: string, patch: Partial<User>): Observable<User> {
+    return this.http.patch<User>(`${this.apiUrl}/users/${userId}`, patch);
+  }
+}

@@ -1,0 +1,39 @@
+<div class="profile-page">
+  <div class="profile-header">
+    <div class="user-info-block">
+      <div class="avatar">👤</div>
+      <div class="user-details">
+        <h2>{{ user?.name }}</h2>
+        <p>{{ user?.email || 'Email не указан' }}</p>
+      </div>
+    </div>
+    <main-button [title]="'← Вернуться к календарю'" [type_css]="'nav'" [routerLink]="'/calendar'"></main-button>
+  </div>
+
+  @if (groupedPlants.length === 0) {
+    <div class="empty-state">
+      <h3>В вашем саду пока пусто 🌱</h3>
+      <p>Самое время посадить первое растение!</p>
+      <main-button title="Перейти в календарь" routerLink="/calendar" type_css="standart"></main-button>
+    </div>
+  } @else {
+    <app-account-stats
+      [chartData]="chartData"
+      [totalPlantedCount]="totalPlantedCount">
+    </app-account-stats>
+
+    <div class="plants-section">
+      <app-account-plants
+        [plants]="filteredPlants"
+        [categories]="categories"
+        [selectedCategory]="selectedCategory"
+        [searchQuery]="searchQuery"
+        [openDatesFor]="openDatesFor"
+        (searchChanged)="onSearchChange($event)"
+        (categoryChanged)="onCategoryChange($event)"
+        (toggleDates)="toggleDates($event)"
+        (deletePlanting)="deletePlanting($event.plantId, $event.date)">
+      </app-account-plants>
+    </div>
+  }
+</div>

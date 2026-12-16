@@ -1,0 +1,19 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content">
+    <h3>{{ title }}</h3>
+    <p>{{ message }}</p>
+    <div class="modal-actions">
+      <main-button
+        [title]="'Отмена'"
+        [type_css]="'nav'"
+        (onClick)="onClose()"
+      ></main-button>
+      <main-button
+        [title]="'Войти'"
+        [type_css]="'standart'"
+        routerLink="/auth/login"
+        (onClick)="onClose()"
+      ></main-button>
+    </div>
+  </div>
+</div>

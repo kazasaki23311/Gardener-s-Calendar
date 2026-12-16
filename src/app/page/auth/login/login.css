@@ -1,0 +1,151 @@
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 500;
+  color: #555;
+  font-size: 14px;
+}
+
+.form-group input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #D56989;
+  box-shadow: 0 0 0 2px rgba(213, 105, 137, 0.2);
+}
+
+.submit-btn {
+  background-color: #D56989;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-top: 10px;
+}
+
+.submit-btn:hover {
+  background-color: #c25676;
+}
+
+.submit-btn:disabled {
+  background-color: #e0e0e0;
+  cursor: not-allowed;
+}
+
+
+/* Ошибки под полями (у тебя не было этого класса) */
+.error-text {
+  color: #c62828;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* Блок с ошибкой сверху (тоже может отсутствовать в login.css) */
+.error-alert {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  border: 1px solid #ffcdd2;
+  text-align: center;
+}
+
+/* ============================================================
+   ПЛАНШЕТЫ / БОЛЬШИЕ ТЕЛЕФОНЫ (<= 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+  .auth-form {
+    gap: 15px;
+  }
+
+  .form-group input {
+    padding: 10px;
+    font-size: 15px;
+  }
+
+  .submit-btn {
+    padding: 12px;
+    font-size: 15px;
+  }
+}
+
+/* ============================================================
+   ТЕЛЕФОНЫ (<= 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+  .auth-form {
+    gap: 12px;
+  }
+
+  .form-group {
+    gap: 5px;
+  }
+
+  .form-group label {
+    font-size: 13px;
+  }
+
+  .form-group input {
+    padding: 9px 10px;
+    font-size: 14px;
+  }
+
+  .error-text {
+    font-size: 11px;
+  }
+
+  .submit-btn {
+    padding: 11px;
+    font-size: 14px;
+    margin-top: 5px;
+  }
+}
+
+/* ============================================================
+   УЗКИЕ ЭКРАНЫ (<= 360px / 320px)
+   ============================================================ */
+@media (max-width: 360px) {
+  .auth-form {
+    gap: 10px;
+  }
+
+  .form-group label {
+    font-size: 12px;
+  }
+
+  .form-group input {
+    padding: 8px;
+    font-size: 13px;
+    border-radius: 4px;
+  }
+
+  .error-text {
+    font-size: 10px;
+  }
+
+  .submit-btn {
+    padding: 10px;
+    font-size: 13px;
+  }
+}

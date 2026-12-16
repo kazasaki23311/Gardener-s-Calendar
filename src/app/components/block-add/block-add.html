@@ -1,0 +1,59 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <h3>Выберите растения на {{ selectedDate | date:'d MMMM' }}</h3>
+      <main-button
+        [title]="'✕'"
+        [type_css]="'round'"
+        (onClick)="onClose()"
+      ></main-button>
+    </div>
+
+    <div class="modal-body">
+      <app-plant-filters
+        [categories]="categories"
+        [selectedCategory]="selectedCategory"
+        [searchQuery]="searchQuery"
+        (searchChanged)="onSearchChange($event)"
+        (categoryChanged)="onCategoryChange($event)">
+      </app-plant-filters>
+
+      <div class="plants-grid">
+        @for (plant of filteredPlants; track plant.id) {
+          <div
+            class="plant-card"
+            [class.selected]="isSelected(plant.id)"
+            (click)="togglePlant(plant.id)"
+          >
+            <img [src]="plant.image" [alt]="plant.name" class="plant-img">
+            <div class="plant-info">
+              <h4>{{ plant.name }}</h4>
+              <p>{{ plant.sort }}</p>
+              <span class="badge">{{ plant.category }}</span>
+            </div>
+          </div>
+        } @empty {
+          <div class="empty-search">
+            <p>Ничего не найдено :(</p>
+          </div>
+        }
+      </div>
+    </div>
+    <div class="modal-footer">
+      <main-button
+        [title]="'Добавить (' + selectedPlantIds().length + ')'"
+        [disabled]="selectedPlantIds().length === 0"
+        (onClick)="onConfirm()"
+      ></main-button>
+    </div>
+  </div>
+</div>
+
+@if (isAuthModalOpen()) {
+  <app-modal
+    title="Требуется вход"
+    message="Чтобы добавить растения, нужно войти в аккаунт."
+    (close)="isAuthModalOpen.set(false)"
+  ></app-modal>
+}

@@ -1,0 +1,67 @@
+<form class="auth-form" [formGroup]="registerForm" (ngSubmit)="onRegister()">
+
+  @if (errorMessage) {
+    <div class="error-alert">{{ errorMessage }}</div>
+  }
+
+  <div class="form-group">
+    <label>Ваше имя</label>
+    <input type="text" formControlName="name" placeholder="Иван Иванов">
+    @if (nameControl?.invalid && nameControl?.touched) {
+      <small class="error-text">Имя обязательно</small>
+    }
+  </div>
+
+  <div class="form-group">
+    <label>Логин (латиницей)</label>
+    <input type="text" formControlName="login" placeholder="ivan123">
+
+    @if (loginControl?.touched) {
+      @if (loginControl?.hasError('minlength')) {
+        <small class="error-text">Логин должен быть не менее 3 символов</small>
+      }
+      @if (loginControl?.hasError('pattern')) {
+        <small class="error-text">Только латинские буквы, цифры и _</small>
+      }
+    }
+  </div>
+
+  <div class="form-group">
+    <label>Email</label>
+    <input type="email" formControlName="email" placeholder="ivan@mail.ru">
+    @if (emailControl?.invalid && emailControl?.touched) {
+      <small class="error-text">Введите корректный email</small>
+    }
+  </div>
+
+  <div class="form-group">
+    <label>Пароль</label>
+    <input type="password" formControlName="password" placeholder="Придумайте пароль">
+
+    @if (passwordControl?.touched) {
+      @if (passwordControl?.hasError('minlength')) {
+        <small class="error-text">Пароль должен быть не менее 8 символов</small>
+      }
+      @if (passwordControl?.hasError('pattern')) {
+        <small class="error-text">Пароль должен содержать хотя бы одну латинскую букву</small>
+      }
+    }
+  </div>
+
+  <div class="form-group">
+    <label>Повторите пароль</label>
+    <input type="password" formControlName="confirmPassword" placeholder="Повторите пароль">
+
+    @if (registerForm.hasError('passwordsMismatch') && registerForm.get('confirmPassword')?.touched) {
+      <small class="error-text">Пароли не совпадают!</small>
+    }
+  </div>
+
+  <button type="submit" class="submit-btn" [disabled]="registerForm.invalid || isLoading">
+    {{ isLoading ? 'Загрузка...' : 'Зарегистрироваться' }}
+  </button>
+
+  <p class="switch-auth">
+    Уже есть аккаунт? <a routerLink="/auth/login">Войти</a>
+  </p>
+</form>

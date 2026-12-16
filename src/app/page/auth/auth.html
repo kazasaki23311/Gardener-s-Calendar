@@ -1,0 +1,16 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Добро пожаловать!</h2>
+
+    <!-- Вкладки переключения -->
+    <div class="auth-tabs">
+      <a routerLink="/auth/login" routerLinkActive="active" class="tab">Вход</a>
+      <a routerLink="/auth/register" routerLinkActive="active" class="tab">Регистрация</a>
+    </div>
+
+    <!-- Сюда будут подгружаться формы Login или Register -->
+    <div class="auth-form-container">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

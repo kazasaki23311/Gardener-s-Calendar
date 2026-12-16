@@ -1,0 +1,37 @@
+<div class="calendar-page-layout">
+
+  <div class="main-wrapper">
+    <block-calendar
+      #calendarRef
+      [user]="user()"
+      [plantsCatalog]="plantsCatalog()"
+      (daySelected)="onDaySelected($event)">
+    </block-calendar>
+  </div>
+
+  @if (selectedDate(); as date) {
+    <div class="sidebar-panel">
+      <block-action
+        [selectedDate]="date"
+        [userPlants]="myPlantsInfo()"
+        [plantsCatalog]="plantsCatalog()"
+        [currentEvents]="selectedDayEvents()"
+        [plans]="selectedDayPlans()"
+        (close)="closeAction()"
+        (actionToggled)="onActionToggled($event)"
+        (plantDeleted)="onPlantDeleted($event.plantId, $event.plantedAt)"
+        (openAddModal)="openAdd()">
+      </block-action>
+    </div>
+  }
+</div>
+
+@if (isAddOpen() && selectedDate()) {
+  <div class="modals-container">
+    <block-add
+      [selectedDate]="selectedDate()!"
+      (close)="closeAdd()"
+      (plantsSelected)="onPlantSelected($event)">
+    </block-add>
+  </div>
+}

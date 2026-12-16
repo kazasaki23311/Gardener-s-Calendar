@@ -1,0 +1,113 @@
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh; /* Чтобы форма была по центру экрана */
+  padding: 20px;
+}
+
+.auth-card {
+  background: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-card h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.auth-tabs {
+  display: flex;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #eee;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  text-decoration: none;
+  color: #888;
+  font-weight: bold;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.tab.active {
+  color: #D56989; /* Ваш розовый цвет */
+  border-bottom: 2px solid #D56989;
+  margin-bottom: -2px;
+}
+
+
+/* ============================================================
+   ПЛАНШЕТЫ / БОЛЬШИЕ ТЕЛЕФОНЫ (<= 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+  .auth-container {
+    min-height: auto;
+    padding: 15px;
+  }
+
+  .auth-card {
+    padding: 25px 20px;
+  }
+}
+
+/* ============================================================
+   ТЕЛЕФОНЫ (<= 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+  .auth-container {
+    padding: 10px;
+    align-items: flex-start; /* На мобилке форма прижимается к верху */
+    padding-top: 20px;
+  }
+
+  .auth-card {
+    padding: 20px 15px;
+    border-radius: 8px;
+  }
+
+  .auth-card h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+
+  .auth-tabs {
+    margin-bottom: 20px;
+  }
+
+  .tab {
+    padding: 8px;
+    font-size: 14px;
+  }
+}
+
+/* ============================================================
+   УЗКИЕ ЭКРАНЫ (<= 360px / 320px)
+   ============================================================ */
+@media (max-width: 360px) {
+  .auth-container {
+    padding: 5px;
+    padding-top: 15px;
+  }
+
+  .auth-card {
+    padding: 15px 10px;
+  }
+
+  .auth-card h2 {
+    font-size: 18px;
+  }
+
+  .tab {
+    font-size: 13px;
+    padding: 6px;
+  }
+}

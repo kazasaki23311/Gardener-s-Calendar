@@ -1,0 +1,294 @@
+/* --- Сетка карточек растений --- */
+.plants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+/* Карточка растения */
+.plant-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  padding: 15px;
+  border: 2px solid #f0f0f0;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.plant-card:hover {
+  border-color: #C2DC80;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Верхняя часть карточки (картинка + текст + стрелка) */
+.plant-main-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+/* Картинка */
+.plant-img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.plant-info {
+  flex: 1;
+}
+
+.plant-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.plant-title-row h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #333;
+}
+
+/* Плашка с количеством */
+.count-badge {
+  background-color: #fce8e6;
+  color: #d93025;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.plant-sort {
+  margin: 0;
+  color: #888;
+  font-size: 13px;
+}
+
+/* Кнопка стрелочки */
+.toggle-dates-btn {
+  background: #f4f5f7;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.toggle-dates-btn:hover {
+  background: #e0e0e0;
+}
+
+.arrow {
+  font-size: 12px;
+  color: #555;
+  transition: transform 0.3s ease;
+}
+
+.arrow.up {
+  transform: rotate(180deg);
+}
+
+/* --- Выпадающий список с датами --- */
+.plant-dates-dropdown {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px dashed #e0e0e0;
+  width: 100%;
+}
+
+.date-label {
+  display: block;
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+/* Вертикальный список дат */
+.dates-list-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* Строка с датой и кнопкой удаления */
+.date-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f9f9f9;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #333;
+}
+
+.date-text {
+  font-weight: 500;
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  opacity: 0.5;
+  transition: 0.2s;
+}
+
+.delete-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+
+/* ============================================================
+   ПЛАНШЕТЫ / БОЛЬШИЕ ТЕЛЕФОНЫ (<= 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+  .plants-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .plant-card {
+    padding: 12px;
+  }
+
+  .plant-img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .plant-main-info {
+    gap: 12px;
+  }
+}
+
+/* ============================================================
+   ТЕЛЕФОНЫ (<= 480px) — одна колонка
+   ============================================================ */
+@media (max-width: 480px) {
+  .plants-grid {
+    grid-template-columns: 1fr; /* Одна колонка на всю ширину */
+    gap: 10px;
+  }
+
+  .plant-card {
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  .plant-main-info {
+    gap: 10px;
+  }
+
+  .plant-img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .plant-title-row h4 {
+    font-size: 15px;
+  }
+
+  .plant-sort {
+    font-size: 12px;
+  }
+
+  .count-badge {
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+
+  .toggle-dates-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .plant-dates-dropdown {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  .dates-list-vertical {
+    max-height: 150px;
+  }
+
+  .date-row {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+
+  .date-text {
+    font-size: 12px;
+  }
+}
+
+/* ============================================================
+   УЗКИЕ ЭКРАНЫ (<= 360px / 320px)
+   ============================================================ */
+@media (max-width: 360px) {
+  .plants-grid {
+    gap: 8px;
+  }
+
+  .plant-card {
+    padding: 8px;
+  }
+
+  .plant-main-info {
+    gap: 8px;
+  }
+
+  .plant-img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .plant-title-row h4 {
+    font-size: 14px;
+  }
+
+  .plant-sort {
+    font-size: 11px;
+  }
+
+  .count-badge {
+    font-size: 10px;
+    padding: 1px 5px;
+  }
+
+  .toggle-dates-btn {
+    width: 24px;
+    height: 24px;
+  }
+
+  .arrow {
+    font-size: 10px;
+  }
+
+  .date-row {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+
+  .date-text {
+    font-size: 11px;
+  }
+
+  .delete-btn {
+    font-size: 12px;
+  }
+}

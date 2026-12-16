@@ -1,0 +1,46 @@
+<div class="dashboard-grid">
+  <div class="chart-card">
+    <h3>Состав вашего сада</h3>
+
+    <div class="chart-content">
+      <div class="bar-chart">
+        <div class="bar-row">
+          <span class="bar-label">Овощи</span>
+          <div class="bar-track">
+            <div class="bar-fill" [style.width.%]="chartData.vegetables" style="background-color: #C2DC80;"></div>
+          </div>
+          <span class="bar-value">{{ chartData.vegetables }}%</span>
+        </div>
+
+        <div class="bar-row">
+          <span class="bar-label">Ягоды</span>
+          <div class="bar-track">
+            <div class="bar-fill" [style.width.%]="chartData.berries" style="background-color: #f0c8d3;"></div>
+          </div>
+          <span class="bar-value">{{ chartData.berries }}%</span>
+        </div>
+
+        <div class="bar-row">
+          <span class="bar-label">Цветы</span>
+          <div class="bar-track">
+            <div class="bar-fill" [style.width.%]="chartData.flowers" style="background-color: #d8a0c9;"></div>
+          </div>
+          <span class="bar-value">{{ chartData.flowers }}%</span>
+        </div>
+
+        <div class="bar-row">
+          <span class="bar-label">Зелень</span>
+          <div class="bar-track">
+            <div class="bar-fill" [style.width.%]="chartData.herbs" style="background-color: #ffd966;"></div>
+          </div>
+          <span class="bar-value">{{ chartData.herbs }}%</span>
+        </div>
+      </div>
+
+      <div class="chart-total">
+        <span>Всего растений</span>
+        <strong>{{ totalPlantedCount }}</strong>
+      </div>
+    </div>
+  </div>
+</div>

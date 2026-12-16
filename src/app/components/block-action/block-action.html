@@ -1,0 +1,81 @@
+<div class="action-panel">
+
+  <div class="action-header">
+    <h3>Отметки на {{ selectedDate() | date:'d MMMM' }}</h3>
+    <main-button
+      [title]="'✕'"
+      [type_css]="'round'"
+      (onClick)="onClose()"
+    ></main-button>
+  </div>
+
+  <div class="action-body">
+
+    @if (plans().watering.length > 0 || plans().fertilizing.length > 0 || plans().harvest.length > 0) {
+      <div class="plans-today">
+        <h4>📋 Планы на сегодня:</h4>
+        @if (plans().watering.length > 0) {
+          <div class="plan-item">💧 Полить: {{ getPlantNames(plans().watering) }}</div>
+        }
+        @if (plans().fertilizing.length > 0) {
+          <div class="plan-item">🌱 Удобрить: {{ getPlantNames(plans().fertilizing) }}</div>
+        }
+        @if (plans().harvest.length > 0) {
+          <div class="plan-item harvest">🍅 Собрать урожай: {{ getPlantNames(plans().harvest) }}</div>
+        }
+      </div>
+    }
+
+    <main-button
+      [title]="'Посадить новое растение'"
+      [type_css]="'nav'"
+      [fullWidth]="true"
+      (onClick)="onOpenAdd()"
+    ></main-button>
+
+    @if (userPlants().length === 0) {
+      <p style="text-align: center; color: #888; margin-top: 20px;">У вас пока нет посаженных растений.</p>
+    } @else {
+      <div class="action-list">
+        @for (up of visiblePlants(); track up.plantId + '_' + up.plantedAt) {
+          <div class="action-row"
+               [class.need-action]="plans().watering.includes(up.plantId) || plans().fertilizing.includes(up.plantId)">
+            <div class="plant-info">
+              <span class="plant-name">{{ getPlantName(up.plantId) }}</span>
+              <span class="plant-name"> - посажено {{ up.plantedAt | date:'dd.MM.yy' }}</span>
+            </div>
+
+            <div class="action-buttons">
+              @if (canEdit(up.plantedAt)) {
+                <main-button
+                  [title]="'💧'"
+                  [type_css]="'round'"
+                  [active]="isSelected(up.plantId, 'watered')"
+                  [activeType]="'water'"
+                  (onClick)="toggle(up.plantId, 'watered')"
+                ></main-button>
+                <main-button
+                  [title]="'🌱'"
+                  [type_css]="'round'"
+                  [active]="isSelected(up.plantId, 'fertilized')"
+                  [activeType]="'fert'"
+                  (onClick)="toggle(up.plantId, 'fertilized')"
+                ></main-button>
+              } @else {
+                <span style="font-size: 11px; color: #aaa; width: 106px; text-align: center;">
+                  Еще не посажено
+                </span>
+              }
+              <main-button
+                [title]="'🗑️'"
+                [type_css]="'round'"
+                (onClick)="onDelete(up.plantId, up.plantedAt, getPlantName(up.plantId))"
+              ></main-button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+  <div class="action-footer"></div>
+</div>

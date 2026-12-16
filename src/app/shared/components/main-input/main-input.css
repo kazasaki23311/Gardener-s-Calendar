@@ -1,0 +1,60 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+}
+
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  background: #fff;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+  border-color: #C2DC80;
+  box-shadow: 0 0 0 4px rgba(194, 220, 128, 0.2);
+}
+
+input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.input-alert {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #d93025;
+}
+
+input.ng-invalid.ng-touched {
+  border-color: #e57373;
+}
+
+input.ng-invalid.ng-touched:focus {
+  box-shadow: 0 0 0 4px rgba(229, 115, 115, 0.2);
+}
+
+@media (max-width: 480px) {
+  input {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  label {
+    font-size: 13px;
+  }
+}

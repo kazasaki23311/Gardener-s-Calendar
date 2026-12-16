@@ -1,0 +1,104 @@
+.calendar-page-layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.main-wrapper {
+  flex: 1;
+  max-width: 800px;
+  background-color: #d9f4a6;
+  border-radius: 12px;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.sidebar-panel {
+  width: 380px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  height: calc(100vh - 160px);
+  position: sticky;
+  top: 20px;
+  overflow: hidden;
+}
+
+.modals-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+
+
+@media (max-width: 768px) {
+  .calendar-page-layout {
+    gap: 15px;
+  }
+
+  .main-wrapper {
+    padding: 15px;
+  }
+
+  .sidebar-panel {
+    width: 320px;
+    height: calc(100vh - 120px);
+  }
+}
+
+@media (max-width: 600px) {
+  .calendar-page-layout {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+
+  .main-wrapper {
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .sidebar-panel {
+    width: 100%;
+    height: auto;
+    max-height: 60vh;
+    position: static;
+    top: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar-panel {
+    max-height: 70vh;
+    height: 70vh;
+  }
+}
+
+@media (max-width: 360px) {
+  .calendar-page-layout {
+    gap: 10px;
+  }
+
+  .main-wrapper {
+    padding: 8px;
+    border-radius: 8px;
+  }
+
+  .sidebar-panel {
+    max-height: 65vh;
+    border-radius: 8px;
+  }
+
+  .modals-container {
+    padding: 5px;
+  }
+}

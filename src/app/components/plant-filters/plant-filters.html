@@ -1,0 +1,21 @@
+<div class="filters-container">
+  <input
+    class="search-input"
+    type="text"
+    placeholder="Поиск..."
+    [(ngModel)]="searchQuery"
+    (input)="onSearchInput()"
+  >
+
+  <div class="categories">
+    @for (cat of categories; track cat) {
+      <button
+        class="cat-btn"
+        [class.active]="selectedCategory === cat"
+        (click)="onCategorySelect(cat)"
+      >
+        {{ cat }}
+      </button>
+    }
+  </div>
+</div>
