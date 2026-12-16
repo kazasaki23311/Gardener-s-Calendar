@@ -85,7 +85,6 @@ export class Admin implements OnInit {
       name: this.form.name.trim(),
       sort: this.form.sort.trim(),
       category: this.form.category,
-      image: '',
       icon: this.form.icon,
       watering: Number(this.form.watering) || 0,
       fertilizing: Number(this.form.fertilizing) || 0,
