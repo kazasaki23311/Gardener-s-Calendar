@@ -4,28 +4,26 @@
     <main-button [title]="'← В календарь'" [type_css]="'nav'" [routerLink]="'/calendar'"></main-button>
   </div>
 
-  <!-- Форма добавления растения -->
+  @if (errorMessage) {
+    <div class="admin-alert error">{{ errorMessage }}</div>
+  }
+  @if (successMessage) {
+    <div class="admin-alert success">{{ successMessage }}</div>
+  }
+
+  <!-- Форма добавления -->
   <div class="admin-card">
     <h3>Добавить растение</h3>
-
-    @if (errorMessage) {
-      <div class="admin-alert error">{{ errorMessage }}</div>
-    }
-    @if (successMessage) {
-      <div class="admin-alert success">{{ successMessage }}</div>
-    }
 
     <div class="admin-form">
       <div class="form-field">
         <label>Название</label>
         <input type="text" [(ngModel)]="form.name" placeholder="Помидор">
       </div>
-
       <div class="form-field">
         <label>Сорт</label>
         <input type="text" [(ngModel)]="form.sort" placeholder="Черри">
       </div>
-
       <div class="form-field">
         <label>Категория</label>
         <select [(ngModel)]="form.category">
@@ -34,7 +32,6 @@
           }
         </select>
       </div>
-
       <div class="form-field">
         <label>Иконка</label>
         <select [(ngModel)]="form.icon">
@@ -43,29 +40,25 @@
           }
         </select>
       </div>
-
       <div class="form-field">
         <label>Полив (дней)</label>
         <input type="number" [(ngModel)]="form.watering" min="0">
       </div>
-
       <div class="form-field">
         <label>Удобрение (дней)</label>
         <input type="number" [(ngModel)]="form.fertilizing" min="0">
       </div>
-
       <div class="form-field">
         <label>Созревание (дней)</label>
         <input type="number" [(ngModel)]="form.ripeningDays" min="0">
       </div>
-
       <div class="form-field form-actions">
         <main-button [title]="'Добавить'" [type_css]="'standart'" [fullWidth]="true" (onClick)="addPlant()"></main-button>
       </div>
     </div>
   </div>
 
-  <!-- Список растений -->
+  <!-- Справочник растений -->
   <div class="admin-card">
     <h3>Справочник растений ({{ plants().length }})</h3>
     <div class="plants-list">
@@ -76,6 +69,7 @@
           <span class="plant-sort">{{ plant.sort }}</span>
           <span class="plant-cat">{{ plant.category }}</span>
           <span class="plant-meta">💧 {{ plant.watering }}д / 🌿 {{ plant.fertilizing }}д / 🍅 {{ plant.ripeningDays }}д</span>
+          <button class="del-btn" (click)="deletePlant(plant)" title="Удалить растение">🗑️</button>
         </div>
       } @empty {
         <p class="empty">Растений нет.</p>
@@ -83,10 +77,9 @@
     </div>
   </div>
 
-  <!-- Пользователи и их растения -->
+  <!-- Пользователи -->
   <div class="admin-card">
     <h3>Пользователи ({{ users().length }})</h3>
-
     <div class="users-list">
       @for (u of usersWithPlants(); track u.id) {
         <div class="user-card">
@@ -94,6 +87,9 @@
             <strong>{{ u.name }}</strong>
             <span class="user-login">({{ u.login }})</span>
             <span class="user-email">{{ u.email || 'email не указан' }}</span>
+            @if (u.login !== 'admin') {
+              <button class="del-user-btn" (click)="deleteUser(u)" title="Удалить пользователя">🗑️</button>
+            }
           </div>
 
           @if (u.plantsDetailed.length === 0) {

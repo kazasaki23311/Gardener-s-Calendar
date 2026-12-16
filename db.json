@@ -5,7 +5,7 @@
       "name": "Помидор",
       "sort": "Черри",
       "category": "Овощи",
-      "image": "assets/images/tomato_cherry.png",
+      "icon": "🍅",
       "watering": 2,
       "fertilizing": 14,
       "ripeningDays": 90
@@ -15,7 +15,7 @@
       "name": "Огурец",
       "sort": "Изящный",
       "category": "Овощи",
-      "image": "assets/images/cucumber_elegant.png",
+      "icon": "🥒",
       "watering": 1,
       "fertilizing": 10,
       "ripeningDays": 50
@@ -25,7 +25,7 @@
       "name": "Пион",
       "sort": "Розовый",
       "category": "Цветы",
-      "image": "assets/images/peony_pink.png",
+      "icon": "🌸",
       "watering": 3,
       "fertilizing": 20,
       "ripeningDays": 60
@@ -35,7 +35,7 @@
       "name": "Базилик",
       "sort": "Зеленый",
       "category": "Зелень",
-      "image": "assets/images/basil_green.png",
+      "icon": "🌿",
       "watering": 2,
       "fertilizing": 15,
       "ripeningDays": 40
@@ -45,11 +45,10 @@
       "name": "Клубника",
       "sort": "Азия",
       "category": "Ягоды",
-      "image": "assets/images/strawberry_asia.png",
+      "icon": "🍓",
       "watering": 2,
       "fertilizing": 14,
-      "ripeningDays": 50
-    }
+      "ripeningDays": 50 }
   ],
   "users": [
     {
@@ -58,58 +57,18 @@
       "name": "ivan",
       "email": "ivan@gmail.com",
       "plants": [
-        {
-          "plantId": "p1",
-          "plantedAt": "2026-12-10"
-        },
-        {
-          "plantId": "p3",
-          "plantedAt": "2026-12-10"
-        },
-        {
-          "plantId": "p2",
-          "plantedAt": "2026-12-08"
-        },
-        {
-          "plantId": "p4",
-          "plantedAt": "2026-12-08"
-        },
-        {
-          "plantId": "p2",
-          "plantedAt": "2026-12-10"
-        },
-        {
-          "plantId": "p2",
-          "plantedAt": "2026-12-09"
-        },
-        {
-          "plantId": "p4",
-          "plantedAt": "2026-12-24"
-        },
-        {
-          "plantId": "p1",
-          "plantedAt": "2026-12-15"
-        },
-        {
-          "plantId": "p2",
-          "plantedAt": "2026-12-15"
-        },
-        {
-          "plantId": "p3",
-          "plantedAt": "2026-12-15"
-        },
-        {
-          "plantId": "p4",
-          "plantedAt": "2026-12-15"
-        },
-        {
-          "plantId": "p5",
-          "plantedAt": "2026-12-15"
-        },
-        {
-          "plantId": "p7",
-          "plantedAt": "2026-12-15"
-        }
+        { "plantId": "p1", "plantedAt": "2026-12-10" },
+        { "plantId": "p3", "plantedAt": "2026-12-10" },
+        { "plantId": "p2", "plantedAt": "2026-12-08" },
+        { "plantId": "p4", "plantedAt": "2026-12-08" },
+        { "plantId": "p2", "plantedAt": "2026-12-10" },
+        { "plantId": "p2", "plantedAt": "2026-12-09" },
+        { "plantId": "p4", "plantedAt": "2026-12-24" },
+        { "plantId": "p1", "plantedAt": "2026-12-15" },
+        { "plantId": "p2", "plantedAt": "2026-12-15" },
+        { "plantId": "p3", "plantedAt": "2026-12-15" },
+        { "plantId": "p4", "plantedAt": "2026-12-15" },
+        { "plantId": "p5", "plantedAt": "2026-12-15" }
       ],
       "events": {},
       "id": "8FCIERNK6h4"
@@ -120,98 +79,44 @@
       "name": "Юля",
       "email": "example@gmail.com",
       "plants": [
-        {
-          "plantId": "p1",
-          "plantedAt": "2026-12-03"
-        },
-        {
-          "plantId": "p2",
-          "plantedAt": "2026-12-03"
-        },
-        {
-          "plantId": "p3",
-          "plantedAt": "2026-12-03"
-        },
-        {
-          "plantId": "p2",
-          "plantedAt": "2026-12-08"
-        },
-        {
-          "plantId": "p4",
-          "plantedAt": "2026-12-08"
-        },
-        {
-          "plantId": "p5",
-          "plantedAt": "2026-12-09"
-        },
-        {
-          "plantId": "p7",
-          "plantedAt": "2026-12-09"
-        },
-        {
-          "plantId": "p5",
-          "plantedAt": "2026-12-10"
-        },
-        {
-          "plantId": "p7",
-          "plantedAt": "2026-12-10"
-        },
-        {
-          "plantId": "p7",
-          "plantedAt": "2027-02-17"
-        }
+        { "plantId": "p1", "plantedAt": "2026-12-03" },
+        { "plantId": "p2", "plantedAt": "2026-12-03" },
+        { "plantId": "p3", "plantedAt": "2026-12-03" },
+        { "plantId": "p2", "plantedAt": "2026-12-08" },
+        { "plantId": "p4", "plantedAt": "2026-12-08" },
+        { "plantId": "p5", "plantedAt": "2026-12-09" },
+        { "plantId": "p5", "plantedAt": "2026-12-10" }
       ],
       "events": {
         "2027-02-17": {
-          "watered": [
-            "p2",
-            "p3",
-            "p4",
-            "p7"
-          ],
-          "fertilized": [
-            "p4",
-            "p2",
-            "p1"
-          ]
+          "watered": ["p2", "p3", "p4"],
+          "fertilized": ["p4", "p2", "p1"]
         },
         "2026-12-17": {
-          "watered": [
-            "p1"
-          ]
+          "watered": ["p1"]
         },
         "2026-12-09": {
-          "fertilized": [
-            "p5",
-            "p7"
-          ],
-          "watered": [
-            "p2",
-            "p7",
-            "p5"
-          ]
+          "fertilized": ["p5"],
+          "watered": ["p2", "p5"]
         },
         "2026-12-11": {
-          "watered": [
-            "p5",
-            "p2"
-          ]
+          "watered": ["p5", "p2"]
         },
         "2026-12-24": {
-          "watered": [
-            "p4",
-            "p5",
-            "p2",
-            "p7",
-            "p3"
-          ],
-          "fertilized": [
-            "p5",
-            "p7"
-          ]
+          "watered": ["p4", "p5", "p2", "p3"],
+          "fertilized": ["p5"]
         }
       },
       "id": "9atWth57np8"
+    },
+    {
+      "login": "admin",
+      "password": "admadmadm",
+      "name": "Админ",
+      "email": "admin@example.com",
+      "plants": [],
+      "events": {},
+      "id": "0PRpgweZeVQ"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

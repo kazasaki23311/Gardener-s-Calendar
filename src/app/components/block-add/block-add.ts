@@ -2,7 +2,6 @@ import { Component, Input, Output, EventEmitter, OnInit, inject, ChangeDetectorR
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Button } from '../../shared/components/button/button';
-import { ModalComponent } from '../../shared/components/modal/modal';
 import { PlantFiltersComponent } from '../plant-filters/plant-filters';
 import { AuthService } from '../../shared/services/auth.service';
 import { GardenService } from '../../shared/services/garden.service';
@@ -10,7 +9,7 @@ import { Plant } from '../../shared/interfaces/interfaces';
 
 @Component({
   selector: 'block-add',
-  imports: [CommonModule, FormsModule, Button, ModalComponent, PlantFiltersComponent],
+  imports: [CommonModule, FormsModule, Button, PlantFiltersComponent],
   templateUrl: './block-add.html',
   styleUrl: './block-add.css',
 })

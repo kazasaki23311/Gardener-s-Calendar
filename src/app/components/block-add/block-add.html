@@ -26,7 +26,7 @@
             [class.selected]="isSelected(plant.id)"
             (click)="togglePlant(plant.id)"
           >
-            <img [src]="plant.image" [alt]="plant.name" class="plant-img">
+            <div class="plant-icon">{{ plant.icon || '🌱' }}</div>
             <div class="plant-info">
               <h4>{{ plant.name }}</h4>
               <p>{{ plant.sort }}</p>
@@ -40,6 +40,7 @@
         }
       </div>
     </div>
+
     <div class="modal-footer">
       <main-button
         [title]="'Добавить (' + selectedPlantIds().length + ')'"
@@ -47,13 +48,6 @@
         (onClick)="onConfirm()"
       ></main-button>
     </div>
+
   </div>
 </div>
-
-@if (isAuthModalOpen()) {
-  <app-modal
-    title="Требуется вход"
-    message="Чтобы добавить растения, нужно войти в аккаунт."
-    (close)="isAuthModalOpen.set(false)"
-  ></app-modal>
-}

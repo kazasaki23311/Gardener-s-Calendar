@@ -10,7 +10,7 @@
   @for (plant of plants; track plant.id) {
     <div class="plant-card" [class.open]="openDatesFor.includes(plant.id)">
       <div class="plant-main-info">
-        <img [ngSrc]="plant.image" [alt]="plant.name" class="plant-img" width="60" height="60">
+        <div class="plant-icon">{{ plant.icon || '🌱' }}</div>
         <div class="plant-info">
           <div class="plant-title-row">
             <h4>{{ plant.name }}</h4>

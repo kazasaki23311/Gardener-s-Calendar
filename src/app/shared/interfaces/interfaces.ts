@@ -3,8 +3,7 @@ export interface Plant {
   name: string;
   sort: string;
   category: string;
-  image: string;
-  icon?: string;
+  icon: string;
   watering: number;
   fertilizing: number;
   ripeningDays: number;

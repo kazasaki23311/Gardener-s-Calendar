@@ -154,6 +154,40 @@
   margin: 10px 0;
 }
 
+.plant-row {
+  display: grid;
+  grid-template-columns: 40px 1.5fr 1fr 1fr 2fr 40px;
+  align-items: center;
+  gap: 10px;
+  background: #f9f9f9;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.del-btn,
+.del-user-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  opacity: 0.6;
+  transition: 0.2s;
+}
+
+.del-btn:hover,
+.del-user-btn:hover {
+  opacity: 1;
+  transform: scale(1.15);
+  color: #d93025;
+}
+
+.del-user-btn {
+  margin-left: auto;
+}
+
+
+
 @media (max-width: 768px) {
   .admin-form {
     grid-template-columns: 1fr;

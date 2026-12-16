@@ -4,6 +4,9 @@
   <div class="header-auth">
     @if (authService.currentUser$ | async; as user) {
       <span class="user-info">👤 {{ user.name }}</span>
+      @if (user.login === 'admin') {
+        <main-button [title]="'Админка'" [type_css]="'nav'" [routerLink]="'/admin'"></main-button>
+      }
       <main-button [title]="'Выйти'" (onClick)="logout()"></main-button>
       <main-button [title]="'Личный кабинет'" [type_css]="'auth'" [routerLink]="'/personal-account'"></main-button>
     } @else {

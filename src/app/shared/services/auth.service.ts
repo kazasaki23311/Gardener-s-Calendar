@@ -47,6 +47,10 @@ export class AuthService {
     this.currentUserSubject.next(null);
   }
 
+  deleteUser(userId: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${userId}`);
+  }
+
   private setUser(user: User) {
     localStorage.setItem('currentUser', JSON.stringify(user));
     this.currentUserSubject.next(user);

@@ -1,11 +1,11 @@
 import { Component, Input, output } from '@angular/core';
-import { CommonModule, DatePipe, NgOptimizedImage } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { PlantFiltersComponent } from '../plant-filters/plant-filters';
 
 @Component({
   selector: 'app-account-plants',
   standalone: true,
-  imports: [CommonModule, DatePipe, NgOptimizedImage, PlantFiltersComponent],
+  imports: [CommonModule, DatePipe, PlantFiltersComponent],
   templateUrl: './account-plants.html',
   styleUrl: './account-plants.css'
 })

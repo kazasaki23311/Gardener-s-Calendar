@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { GardenService } from '../../shared/services/garden.service';
+import { AuthService } from '../../shared/services/auth.service';
 import { Button } from '../../shared/components/button/button';
 import { Plant, User } from '../../shared/interfaces/interfaces';
 import { forkJoin } from 'rxjs';
@@ -16,12 +17,12 @@ import { forkJoin } from 'rxjs';
 })
 export class Admin implements OnInit {
   private gardenService = inject(GardenService);
+  private authService = inject(AuthService);
 
   plants = signal<Plant[]>([]);
   users = signal<User[]>([]);
   catalog = signal<Record<string, Plant>>({});
 
-  // форма добавления растения
   form = {
     name: '',
     sort: '',
@@ -44,7 +45,6 @@ export class Admin implements OnInit {
   errorMessage = '';
   successMessage = '';
 
-  // связка user + его растения (названия)
   usersWithPlants = computed(() => {
     const cat = this.catalog();
     return this.users().map(u => ({
@@ -85,7 +85,7 @@ export class Admin implements OnInit {
       name: this.form.name.trim(),
       sort: this.form.sort.trim(),
       category: this.form.category,
-      image: '', // без картинок
+      image: '',
       icon: this.form.icon,
       watering: Number(this.form.watering) || 0,
       fertilizing: Number(this.form.fertilizing) || 0,
@@ -110,6 +110,45 @@ export class Admin implements OnInit {
       error: (err) => {
         console.error(err);
         this.errorMessage = 'Не удалось добавить растение.';
+      }
+    });
+  }
+
+  deletePlant(plant: Plant) {
+    if (!confirm(`Удалить растение «${plant.name}» (${plant.sort}) из справочника?`)) return;
+
+    this.gardenService.deletePlant(plant.id).subscribe({
+      next: () => {
+        this.plants.update(list => list.filter(p => p.id !== plant.id));
+        this.catalog.update(cat => {
+          const copy = { ...cat };
+          delete copy[plant.id];
+          return copy;
+        });
+        this.successMessage = `Растение «${plant.name}» удалено.`;
+      },
+      error: (err) => {
+        console.error(err);
+        this.errorMessage = 'Не удалось удалить растение.';
+      }
+    });
+  }
+
+  deleteUser(user: User) {
+    if (user.login === 'admin') {
+      this.errorMessage = 'Нельзя удалить администратора.';
+      return;
+    }
+    if (!confirm(`Удалить пользователя «${user.name}» (${user.login})?`)) return;
+
+    this.authService.deleteUser(user.id).subscribe({
+      next: () => {
+        this.users.update(list => list.filter(u => u.id !== user.id));
+        this.successMessage = `Пользователь «${user.name}» удалён.`;
+      },
+      error: (err) => {
+        console.error(err);
+        this.errorMessage = 'Не удалось удалить пользователя.';
       }
     });
   }

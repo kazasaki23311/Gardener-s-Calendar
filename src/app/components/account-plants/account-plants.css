@@ -27,10 +27,14 @@
   width: 100%;
 }
 
-.plant-img {
+.plant-icon {
+  font-size: 34px;
   width: 60px;
   height: 60px;
-  object-fit: contain;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .plant-info {
@@ -76,6 +80,7 @@
   align-items: center;
   cursor: pointer;
   transition: 0.2s;
+  flex-shrink: 0;
 }
 
 .toggle-dates-btn:hover {
@@ -129,149 +134,38 @@
   font-weight: 500;
 }
 
-.delete-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  font-size: 14px;
-  opacity: 0.5;
-  transition: 0.2s;
-}
-
-.delete-btn:hover {
-  opacity: 1;
-  transform: scale(1.1);
-}
-
-
-
 @media (max-width: 768px) {
-  .plants-grid {
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 12px;
-  }
-
-  .plant-card {
-    padding: 12px;
-  }
-
-  .plant-img {
-    width: 50px;
-    height: 50px;
-  }
-
-  .plant-main-info {
-    gap: 12px;
-  }
+  .plants-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .plant-card { padding: 12px; }
+  .plant-icon { font-size: 30px; width: 50px; height: 50px; }
+  .plant-main-info { gap: 12px; }
 }
 
 @media (max-width: 480px) {
-  .plants-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .plant-card {
-    padding: 10px;
-    border-radius: 8px;
-  }
-
-  .plant-main-info {
-    gap: 10px;
-  }
-
-  .plant-img {
-    width: 45px;
-    height: 45px;
-  }
-
-  .plant-title-row h4 {
-    font-size: 15px;
-  }
-
-  .plant-sort {
-    font-size: 12px;
-  }
-
-  .count-badge {
-    font-size: 11px;
-    padding: 2px 6px;
-  }
-
-  .toggle-dates-btn {
-    width: 28px;
-    height: 28px;
-  }
-
-  .plant-dates-dropdown {
-    margin-top: 10px;
-    padding-top: 10px;
-  }
-
-  .dates-list-vertical {
-    max-height: 150px;
-  }
-
-  .date-row {
-    padding: 5px 8px;
-    font-size: 12px;
-  }
-
-  .date-text {
-    font-size: 12px;
-  }
+  .plants-grid { grid-template-columns: 1fr; gap: 10px; }
+  .plant-card { padding: 10px; border-radius: 8px; }
+  .plant-main-info { gap: 10px; }
+  .plant-icon { font-size: 26px; width: 45px; height: 45px; }
+  .plant-title-row h4 { font-size: 15px; }
+  .plant-sort { font-size: 12px; }
+  .count-badge { font-size: 11px; padding: 2px 6px; }
+  .toggle-dates-btn { width: 28px; height: 28px; }
+  .plant-dates-dropdown { margin-top: 10px; padding-top: 10px; }
+  .dates-list-vertical { max-height: 150px; }
+  .date-row { padding: 5px 8px; font-size: 12px; }
+  .date-text { font-size: 12px; }
 }
 
 @media (max-width: 360px) {
-  .plants-grid {
-    gap: 8px;
-  }
-
-  .plant-card {
-    padding: 8px;
-  }
-
-  .plant-main-info {
-    gap: 8px;
-  }
-
-  .plant-img {
-    width: 38px;
-    height: 38px;
-  }
-
-  .plant-title-row h4 {
-    font-size: 14px;
-  }
-
-  .plant-sort {
-    font-size: 11px;
-  }
-
-  .count-badge {
-    font-size: 10px;
-    padding: 1px 5px;
-  }
-
-  .toggle-dates-btn {
-    width: 24px;
-    height: 24px;
-  }
-
-  .arrow {
-    font-size: 10px;
-  }
-
-  .date-row {
-    padding: 4px 6px;
-    font-size: 11px;
-  }
-
-  .date-text {
-    font-size: 11px;
-  }
-
-  .delete-btn {
-    font-size: 12px;
-  }
+  .plants-grid { gap: 8px; }
+  .plant-card { padding: 8px; }
+  .plant-main-info { gap: 8px; }
+  .plant-icon { font-size: 22px; width: 38px; height: 38px; }
+  .plant-title-row h4 { font-size: 14px; }
+  .plant-sort { font-size: 11px; }
+  .count-badge { font-size: 10px; padding: 1px 5px; }
+  .toggle-dates-btn { width: 24px; height: 24px; }
+  .arrow { font-size: 10px; }
+  .date-row { padding: 4px 6px; font-size: 11px; }
+  .date-text { font-size: 11px; }
 }
