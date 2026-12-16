@@ -21,4 +21,12 @@ export class GardenService {
   updateUser(userId: string, patch: Partial<User>): Observable<User> {
     return this.http.patch<User>(`${this.apiUrl}/users/${userId}`, patch);
   }
+
+  createPlant(plant: Omit<Plant, 'id'>): Observable<Plant> {
+    return this.http.post<Plant>(`${this.apiUrl}/plants`, plant);
+  }
+
+  getAllUsers(): Observable<User[]> {
+    return this.http.get<User[]>(`${this.apiUrl}/users`);
+  }
 }

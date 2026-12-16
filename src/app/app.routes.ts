@@ -4,7 +4,7 @@ import { Register } from './page/auth/register/register';
 import { Auth} from './page/auth/auth';
 import { Calendar } from './page/calendar/calendar';
 import { PersonalAccount } from './page/personal-account/personal-account';
-import { authGuard } from './app.guard';
+import { authGuard, adminGuard } from './app.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/calendar', pathMatch: 'full' },
@@ -21,4 +21,9 @@ export const routes: Routes = [
   { path: 'personal-account',
     loadComponent: () => import('./page/personal-account/personal-account').then(m => m.PersonalAccount),
     canActivate: [authGuard] },
+  {
+    path: 'admin',
+    loadComponent: () => import('./page/admin/admin').then(m => m.Admin),
+    canActivate: [adminGuard]
+  },
 ];

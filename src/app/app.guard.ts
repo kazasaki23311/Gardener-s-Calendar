@@ -3,12 +3,18 @@ import { Router, CanActivateFn } from '@angular/router';
 import { AuthService } from './shared/services/auth.service';
 
 export const authGuard: CanActivateFn = () => {
-  const authService = inject(AuthService);
+  const auth = inject(AuthService);
   const router = inject(Router);
-  if (authService.getCurrentUser()) {
-    return true;
-  } else {
-    router.navigate(['/auth/login']);
-    return false;
-  }
+  if (auth.getCurrentUser()) return true;
+  router.navigate(['/auth/login']);
+  return false;
+};
+
+export const adminGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  const user = auth.getCurrentUser();
+  if (user && user.login === 'admin') return true;
+  router.navigate(['/calendar']);
+  return false;
 };
