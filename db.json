@@ -115,19 +115,10 @@
       "id": "8FCIERNK6h4"
     },
     {
-      "login": "ilya",
-      "password": "qwertyui",
-      "name": "шднф",
-      "email": "ilya@mail.com",
-      "plants": [],
-      "events": {},
-      "id": "9Erxvbrj4Jk"
-    },
-    {
       "login": "julia",
       "password": "nikashina",
       "name": "Юля",
-      "email": "julia.nikashina@gmail.com",
+      "email": "example@gmail.com",
       "plants": [
         {
           "plantId": "p1",

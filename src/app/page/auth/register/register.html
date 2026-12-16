@@ -5,61 +5,85 @@
   }
 
   <div class="form-group">
-    <label>Ваше имя</label>
-    <input type="text" formControlName="name" placeholder="Иван Иванов">
-    @if (nameControl?.invalid && nameControl?.touched) {
+    <main-input
+      [title]="'Ваше имя'"
+      [type_input]="'text'"
+      [placeholder]="'Иван Иванов'"
+      [control]="nameControl"
+    ></main-input>
+    @if (nameControl.invalid && nameControl.touched) {
       <small class="error-text">Имя обязательно</small>
     }
   </div>
 
   <div class="form-group">
-    <label>Логин (латиницей)</label>
-    <input type="text" formControlName="login" placeholder="ivan123">
+    <main-input
+      [title]="'Логин (латиницей)'"
+      [type_input]="'text'"
+      [placeholder]="'ivan123'"
+      [control]="loginControl"
+    ></main-input>
 
-    @if (loginControl?.touched) {
-      @if (loginControl?.hasError('minlength')) {
+    @if (loginControl.touched) {
+      @if (loginControl.hasError('minlength')) {
         <small class="error-text">Логин должен быть не менее 3 символов</small>
       }
-      @if (loginControl?.hasError('pattern')) {
+      @if (loginControl.hasError('pattern')) {
         <small class="error-text">Только латинские буквы, цифры и _</small>
       }
     }
   </div>
 
   <div class="form-group">
-    <label>Email</label>
-    <input type="email" formControlName="email" placeholder="ivan@mail.ru">
-    @if (emailControl?.invalid && emailControl?.touched) {
+    <main-input
+      [title]="'Email'"
+      [type_input]="'email'"
+      [placeholder]="'ivan@mail.ru'"
+      [control]="emailControl"
+    ></main-input>
+    @if (emailControl.invalid && emailControl.touched) {
       <small class="error-text">Введите корректный email</small>
     }
   </div>
 
   <div class="form-group">
-    <label>Пароль</label>
-    <input type="password" formControlName="password" placeholder="Придумайте пароль">
+    <main-input
+      [title]="'Пароль'"
+      [type_input]="'password'"
+      [placeholder]="'Придумайте пароль'"
+      [control]="passwordControl"
+    ></main-input>
 
-    @if (passwordControl?.touched) {
-      @if (passwordControl?.hasError('minlength')) {
+    @if (passwordControl.touched) {
+      @if (passwordControl.hasError('minlength')) {
         <small class="error-text">Пароль должен быть не менее 8 символов</small>
       }
-      @if (passwordControl?.hasError('pattern')) {
+      @if (passwordControl.hasError('pattern')) {
         <small class="error-text">Пароль должен содержать хотя бы одну латинскую букву</small>
       }
     }
   </div>
 
   <div class="form-group">
-    <label>Повторите пароль</label>
-    <input type="password" formControlName="confirmPassword" placeholder="Повторите пароль">
+    <main-input
+      [title]="'Повторите пароль'"
+      [type_input]="'password'"
+      [placeholder]="'Повторите пароль'"
+      [control]="confirmPasswordControl"
+    ></main-input>
 
-    @if (registerForm.hasError('passwordsMismatch') && registerForm.get('confirmPassword')?.touched) {
+    @if (registerForm.hasError('passwordsMismatch') && confirmPasswordControl.touched) {
       <small class="error-text">Пароли не совпадают!</small>
     }
   </div>
 
-  <button type="submit" class="submit-btn" [disabled]="registerForm.invalid || isLoading">
-    {{ isLoading ? 'Загрузка...' : 'Зарегистрироваться' }}
-  </button>
+  <main-button
+    [title]="isLoading ? 'Загрузка...' : 'Зарегистрироваться'"
+    [type_button]="'submit'"
+    [type_css]="'auth'"
+    [disabled]="registerForm.invalid || isLoading"
+    [fullWidth]="true"
+  ></main-button>
 
   <p class="switch-auth">
     Уже есть аккаунт? <a routerLink="/auth/login">Войти</a>

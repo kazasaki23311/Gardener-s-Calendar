@@ -1,6 +1,8 @@
 import { Component, inject } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Button } from '../../../shared/components/button/button';
+import { MainInput } from '../../../shared/components/main-input/main-input';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../shared/services/auth.service';
 import { catchError, throwError, timeout } from 'rxjs';
@@ -8,7 +10,7 @@ import { catchError, throwError, timeout } from 'rxjs';
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, Button, MainInput],
   templateUrl: './login.html',
   styleUrl: './login.css'
 })
@@ -25,10 +27,13 @@ export class Login {
     password: ['', [Validators.required, Validators.minLength(8)]]
   });
 
-  // Геттеры для удобной работы в HTML
-  get loginControl() { return this.loginForm.get('login'); }
-  get passwordControl() { return this.loginForm.get('password'); }
+  get loginControl(): FormControl<string> {
+    return this.loginForm.get('login') as FormControl<string>;
+  }
 
+  get passwordControl(): FormControl<string> {
+    return this.loginForm.get('password') as FormControl<string>;
+  }
   onLogin() {
     if (this.loginForm.invalid) {
       this.errorMessage = 'Пожалуйста, заполните поля корректно.';
@@ -41,11 +46,9 @@ export class Login {
     const { login, password } = this.loginForm.value;
 
     this.authService.login(login!, password!).pipe(
-      // Даем серверу 5 секунд на ответ
       timeout(5000),
       catchError((err) => {
         this.isLoading = false;
-        // Если это таймаут или другая ошибка
         this.errorMessage = 'Сервер не отвечает. Попробуйте позже.';
         return throwError(() => err);
       })
@@ -59,7 +62,6 @@ export class Login {
         }
       },
       error: (err) => {
-        // Мы уже обработали ошибку в catchError выше
         console.error(err);
       }
     });

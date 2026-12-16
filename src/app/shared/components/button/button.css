@@ -112,6 +112,21 @@ button:disabled {
   transform: none;
 }
 
+.btn-cat {
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #555;
+}
+
+.btn-cat:hover,
+.btn-cat.active {
+  background: #C2DC80;
+  border-color: #C2DC80;
+  color: #333;
+  font-weight: 500;
+}
+
 
 
 @media (max-width: 768px) {

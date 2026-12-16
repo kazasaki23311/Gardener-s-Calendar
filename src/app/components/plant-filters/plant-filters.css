@@ -1,92 +1,34 @@
-/* Контейнер для поиска и кнопок */
 .filters-container {
   display: flex;
-  align-items: center; /* Выравниваем по центру по вертикали */
-  gap: 20px;           /* Расстояние между поиском и кнопками */
+  align-items: center;
+  gap: 20px;
   justify-content: space-between;
   margin-bottom: 25px;
-  flex-wrap: wrap;     /* Если не влезет на экран телефона, перенесется на новую строку */
+  flex-wrap: wrap;
 }
 
-/* Делаем поиск компактным */
-.search-input {
-  width: 250px;        /* Фиксированная ширина (было 100%) */
-  padding: 10px 20px;
-  border: 1px solid #e0e0e0;
-  border-radius: 25px;
-  font-size: 15px;
-  outline: none;
-  background-color: #f9f9f9;
-  transition: all 0.3s ease;
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
-  box-sizing: border-box;
-  margin-bottom: 0;    /* Убираем отступ снизу, так как они теперь в одну линию */
-}
-
-.search-input:focus {
-  background-color: #fff;
-  border-color: #C2DC80;
-  box-shadow: 0 0 0 4px rgba(194, 220, 128, 0.2);
-}
-
-/* Кнопки */
 .categories {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 0;    /* Убираем отступ снизу */
-  margin-left: 10px;      /* Убираем сдвиг, который мы добавляли ранее */
+  margin-bottom: 0;
+  margin-left: 10px;
 }
 
-.cat-btn {
-  padding: 8px 16px;
-  border: 1px solid #ddd;
-  border-radius: 20px;
-  background: #fff;
-  cursor: pointer;
-  color: #555;
-  transition: 0.2s;
-  font-size: 14px;
-}
 
-.cat-btn.active,
-.cat-btn:hover {
-  background: #C2DC80;
-  border-color: #C2DC80;
-  color: #333;
-  font-weight: 500;
-  transform: scale(1.05); /* Увеличивается на 5% */
-}
 
-/* ============================================================
-   ПЛАНШЕТЫ / БОЛЬШИЕ ТЕЛЕФОНЫ (<= 768px)
-   ============================================================ */
 @media (max-width: 768px) {
   .filters-container {
     gap: 12px;
     margin-bottom: 15px;
   }
 
-  .search-input {
-    width: 200px;
-    font-size: 14px;
-    padding: 8px 16px;
-  }
-
   .categories {
     gap: 8px;
     margin-left: 0;
   }
-
-  .cat-btn {
-    padding: 6px 12px;
-    font-size: 13px;
-  }
 }
 
-/* ============================================================
-   ТЕЛЕФОНЫ (<= 480px) — поиск на всю ширину, кнопки под ним
-   ============================================================ */
 @media (max-width: 480px) {
   .filters-container {
     flex-direction: column;
@@ -95,52 +37,19 @@
     margin-bottom: 12px;
   }
 
-  .search-input {
-    width: 100%; /* Поиск на всю ширину */
-    font-size: 14px;
-    padding: 8px 14px;
-    border-radius: 20px;
-  }
-
   .categories {
     gap: 6px;
     justify-content: flex-start;
   }
-
-  .cat-btn {
-    padding: 6px 10px;
-    font-size: 12px;
-    border-radius: 16px;
-  }
-
-  .cat-btn.active,
-  .cat-btn:hover {
-    transform: scale(1.03); /* На мобилке не так сильно увеличиваем */
-  }
 }
 
-/* ============================================================
-   УЗКИЕ ЭКРАНЫ (<= 360px / 320px)
-   ============================================================ */
 @media (max-width: 360px) {
   .filters-container {
     gap: 8px;
     margin-bottom: 10px;
   }
 
-  .search-input {
-    font-size: 13px;
-    padding: 7px 12px;
-    border-radius: 16px;
-  }
-
   .categories {
     gap: 5px;
-  }
-
-  .cat-btn {
-    padding: 5px 8px;
-    font-size: 11px;
-    border-radius: 14px;
   }
 }

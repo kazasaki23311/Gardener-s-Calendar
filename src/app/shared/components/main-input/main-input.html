@@ -1,4 +1,6 @@
-<label>{{ title }}</label>
+@if (title) {
+  <label>{{ title }}</label>
+}
 <input
   [type]="type_input"
   [placeholder]="placeholder"

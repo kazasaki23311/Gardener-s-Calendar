@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Button } from '../../shared/components/button/button';
@@ -21,7 +21,7 @@ export class PersonalAccount implements OnInit {
   gardenService = inject(GardenService);
   cdr = inject(ChangeDetectorRef);
 
-  user: User | null = null;
+  user = signal<User | null>(null);
   allPlants: Plant[] = [];
 
   groupedPlants: any[] = [];
@@ -38,18 +38,22 @@ export class PersonalAccount implements OnInit {
   selectedCategory: string = 'Все';
   categories = ['Все', 'Овощи', 'Ягоды', 'Цветы', 'Зелень'];
 
-  openDatesFor: string[] = [];
+  openDatesFor = signal<string[]>([]);
+
+  get openDates(): string[] {
+    return this.openDatesFor();
+  }
 
   ngOnInit() {
-    this.user = this.authService.getCurrentUser();
-
-    if (this.user) {
+    const current = this.authService.getCurrentUser();
+    if (current) {
+      this.user.set(current);
       forkJoin({
         plants: this.gardenService.getPlants(),
-        user: this.gardenService.getUser(this.user.id)
+        user: this.gardenService.getUser(current.id)
       }).subscribe({
         next: (res) => {
-          this.user = res.user;
+          this.user.set(res.user);
           this.allPlants = res.plants;
           this.processUserPlants();
           this.cdr.detectChanges();
@@ -68,13 +72,14 @@ export class PersonalAccount implements OnInit {
   }
 
   processUserPlants() {
-    if (!this.user || !this.user.plants) return;
+    const u = this.user();
+    if (!u || !u.plants) return;
 
-    const uniquePlantIds = [...new Set(this.user.plants.map(up => up.plantId))];
+    const uniquePlantIds = [...new Set(u.plants.map(up => up.plantId))];
 
     this.groupedPlants = uniquePlantIds.map(plantId => {
       const fullPlant = this.allPlants.find(p => p.id === plantId);
-      const userPlantings = this.user!.plants.filter(up => up.plantId === plantId);
+      const userPlantings = u.plants.filter(up => up.plantId === plantId);
 
       return {
         ...fullPlant,
@@ -126,15 +131,11 @@ export class PersonalAccount implements OnInit {
   }
 
   toggleDates(plantId: string) {
-    const index = this.openDatesFor.indexOf(plantId);
-    if (index > -1) {
-      this.openDatesFor.splice(index, 1);
+    const current = this.openDatesFor();
+    if (current.includes(plantId)) {
+      this.openDatesFor.set(current.filter(id => id !== plantId));
     } else {
-      this.openDatesFor.push(plantId);
+      this.openDatesFor.set([...current, plantId]);
     }
-  }
-
-  deletePlanting(plantId: string, date: string) {
-    console.log('Удаляем посадку растения', plantId, 'от', date);
   }
 }

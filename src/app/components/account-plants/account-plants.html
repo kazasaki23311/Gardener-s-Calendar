@@ -10,7 +10,7 @@
   @for (plant of plants; track plant.id) {
     <div class="plant-card" [class.open]="openDatesFor.includes(plant.id)">
       <div class="plant-main-info">
-        <img [src]="plant.image" [alt]="plant.name" class="plant-img" width="60" height="60">
+        <img [ngSrc]="plant.image" [alt]="plant.name" class="plant-img" width="60" height="60">
         <div class="plant-info">
           <div class="plant-title-row">
             <h4>{{ plant.name }}</h4>
@@ -30,9 +30,6 @@
             @for (date of plant.dates; track date) {
               <div class="date-row">
                 <span class="date-text">📅 {{ date | date:'dd.MM.yyyy' }}</span>
-                <button class="delete-btn" (click)="deletePlanting.emit({ plantId: plant.id, date: date })" title="Удалить посадку">
-                  🗑️
-                </button>
               </div>
             }
           </div>

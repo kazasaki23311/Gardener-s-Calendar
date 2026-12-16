@@ -1,21 +1,20 @@
 <div class="filters-container">
-  <input
-    class="search-input"
-    type="text"
-    placeholder="Поиск..."
-    [(ngModel)]="searchQuery"
-    (input)="onSearchInput()"
-  >
+  <main-input
+    class="filters-input"
+    [title]="''"
+    [type_input]="'text'"
+    [placeholder]="'Поиск...'"
+    [control]="searchControl"
+  ></main-input>
 
   <div class="categories">
     @for (cat of categories; track cat) {
-      <button
-        class="cat-btn"
-        [class.active]="selectedCategory === cat"
-        (click)="onCategorySelect(cat)"
-      >
-        {{ cat }}
-      </button>
+      <main-button
+        [title]="cat"
+        [type_css]="'cat'"
+        [active]="selectedCategory === cat"
+        (onClick)="onCategorySelect(cat)"
+      ></main-button>
     }
   </div>
 </div>

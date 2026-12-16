@@ -10,7 +10,7 @@ import { RouterLink } from '@angular/router';
 export class Button {
   @Input() title: string = '';
   @Input() type_button: string = '';
-  @Input() type_css: 'standart' | 'auth' | 'nav' | 'logout' | 'round' = 'standart';
+  @Input() type_css: 'standart' | 'auth' | 'nav' | 'logout' | 'round' | 'cat' = 'standart';
   @Input() routerLink: string | null = null;
   @Input() disabled: boolean = false;
   @Input() active: boolean = false;

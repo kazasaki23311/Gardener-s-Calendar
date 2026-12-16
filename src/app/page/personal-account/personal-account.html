@@ -3,8 +3,8 @@
     <div class="user-info-block">
       <div class="avatar">👤</div>
       <div class="user-details">
-        <h2>{{ user?.name }}</h2>
-        <p>{{ user?.email || 'Email не указан' }}</p>
+        <h2>{{ user()?.name }}</h2>
+        <p>{{ user()?.email || 'Email не указан' }}</p>
       </div>
     </div>
     <main-button [title]="'← Вернуться к календарю'" [type_css]="'nav'" [routerLink]="'/calendar'"></main-button>
@@ -28,11 +28,10 @@
         [categories]="categories"
         [selectedCategory]="selectedCategory"
         [searchQuery]="searchQuery"
-        [openDatesFor]="openDatesFor"
+        [openDatesFor]="openDates"
         (searchChanged)="onSearchChange($event)"
         (categoryChanged)="onCategoryChange($event)"
-        (toggleDates)="toggleDates($event)"
-        (deletePlanting)="deletePlanting($event.plantId, $event.date)">
+        (toggleDates)="toggleDates($event)">
       </app-account-plants>
     </div>
   }

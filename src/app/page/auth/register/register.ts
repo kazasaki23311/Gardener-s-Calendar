@@ -1,14 +1,16 @@
 import { Component, inject } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
+import { FormBuilder, FormControl, ReactiveFormsModule, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../shared/services/auth.service';
 import { CreateUser } from '../../../shared/interfaces/interfaces';
+import { MainInput } from '../../../shared/components/main-input/main-input';
+import { Button } from '../../../shared/components/button/button';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule, RouterLink],
+  imports: [ReactiveFormsModule, CommonModule, RouterLink, MainInput, Button],
   templateUrl: './register.html',
   styleUrl: './register.css'
 })
@@ -27,7 +29,7 @@ export class Register {
     password: ['', [
       Validators.required,
       Validators.minLength(8),
-      Validators.pattern(/[a-zA-Z]/) // Хотя бы одна латинская буква
+      Validators.pattern(/[a-zA-Z]/)
     ]],
     confirmPassword: ['', [Validators.required]]
   }, { validators: this.passwordsMatchValidator });
@@ -38,11 +40,21 @@ export class Register {
     return password === confirm ? null : { passwordsMismatch: true };
   }
 
-  // Геттеры для удобной работы в HTML
-  get loginControl() { return this.registerForm.get('login'); }
-  get passwordControl() { return this.registerForm.get('password'); }
-  get nameControl() { return this.registerForm.get('name'); }
-  get emailControl() { return this.registerForm.get('email'); }
+  get nameControl(): FormControl<string> {
+    return this.registerForm.get('name') as FormControl<string>;
+  }
+  get loginControl(): FormControl<string> {
+    return this.registerForm.get('login') as FormControl<string>;
+  }
+  get emailControl(): FormControl<string> {
+    return this.registerForm.get('email') as FormControl<string>;
+  }
+  get passwordControl(): FormControl<string> {
+    return this.registerForm.get('password') as FormControl<string>;
+  }
+  get confirmPasswordControl(): FormControl<string> {
+    return this.registerForm.get('confirmPassword') as FormControl<string>;
+  }
 
   onRegister() {
     if (this.registerForm.invalid) {
@@ -74,7 +86,7 @@ export class Register {
 
         this.authService.register(newUser).subscribe({
           next: () => {
-            alert('Регистрация успешна!');
+            this.isLoading = false;
             this.router.navigate(['/auth/login']);
           },
           error: () => {
