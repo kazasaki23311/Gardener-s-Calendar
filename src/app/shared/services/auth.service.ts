@@ -7,7 +7,7 @@ import { User, CreateUser } from '../interfaces/interfaces';
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'https://database-bv37.onrender.com';
+  private apiUrl = 'https://database-bv37.onrender.com/users';
 
   private currentUserSubject = new BehaviorSubject<User | null>(null);
   public currentUser$ = this.currentUserSubject.asObservable();
