@@ -28,33 +28,36 @@ export class Admin implements OnInit {
     sort: '',
     category: 'Овощи',
     icon: '🌱',
-    watering: 2,
-    fertilizing: 14,
-    ripeningDays: 60
+    watering: 0,
+    fertilizing: 0,
+    ripeningDays: 0
   };
+
+  editingId = signal<string | null>(null);
 
   categories = ['Овощи', 'Ягоды', 'Цветы', 'Зелень'];
   icons = [
-    '🍅', '🥒', '🥕', '🥔', '🌽', '🫑', '🍆', '🥬', '🥦', '🧅', '🧄', '🥗',
-    '🫛', '🥜', '🌶️', '🍄', '🥑', '🫒', '🥬', '🥦',
+    '🍅', '🥒', '🥕', '🥔', '🌽', '🫑', '🍆', '🥬', '🥦', '🧅', '🧄',
+    '🫛', '🥜', '🌶️', '🍄', '🫒', '🥬', '🥦',
     '🌸', '🌺', '🌻', '🌼', '🌷', '💐', '🏵️',
-    '🌿', '🌱', '🍃', '🌾', '🌵', '🪴', '🌳', '🌲',
-    '🍓', '🫐', '🍇', '🍒', '🍑', '🍎', '🍐'
+    '🌿', '🌱', '🌾', '🌵', '🪴',
+    '🍓', '🫐', '🍇', '🍒',
   ];
 
-  errorMessage = '';
-  successMessage = '';
+  confirmAction = signal<{ type: 'plant' | 'user'; item: any } | null>(null);
 
   usersWithPlants = computed(() => {
     const cat = this.catalog();
     return this.users().map(u => ({
       ...u,
-      plantsDetailed: (u.plants ?? []).map(up => ({
-        plantId: up.plantId,
-        plantedAt: up.plantedAt,
-        name: cat[up.plantId]?.name ?? up.plantId,
-        sort: cat[up.plantId]?.sort ?? ''
-      }))
+      plantsDetailed: (u.plants ?? [])
+        .filter(up => cat[up.plantId])
+        .map(up => ({
+          plantId: up.plantId,
+          plantedAt: up.plantedAt,
+          name: cat[up.plantId]?.name ?? up.plantId,
+          sort: cat[up.plantId]?.sort ?? ''
+        }))
     }));
   });
 
@@ -72,83 +75,128 @@ export class Admin implements OnInit {
     });
   }
 
-  addPlant() {
-    this.errorMessage = '';
-    this.successMessage = '';
+  allowOnlyDigits(event: KeyboardEvent) {
+    const allowed = ['0','1','2','3','4','5','6','7','8','9','Backspace','Delete','ArrowLeft','ArrowRight','Tab'];
+    if (!allowed.includes(event.key)) {
+      event.preventDefault();
+    }
+  }
 
-    if (!this.form.name.trim() || !this.form.sort.trim()) {
-      this.errorMessage = 'Заполните название и сорт.';
+  editPlant(plant: Plant) {
+    this.editingId.set(plant.id);
+    this.form = {
+      name: plant.name,
+      sort: plant.sort,
+      category: plant.category,
+      icon: plant.icon || '🌱',
+      watering: plant.watering,
+      fertilizing: plant.fertilizing,
+      ripeningDays: plant.ripeningDays
+    };
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  cancelEdit() {
+    this.editingId.set(null);
+    this.form = {
+      name: '',
+      sort: '',
+      category: 'Овощи',
+      icon: '🌱',
+      watering: 2,
+      fertilizing: 14,
+      ripeningDays: 60
+    };
+  }
+
+  savePlant() {
+    if (!this.form.name.trim() || !this.form.sort.trim()) return;
+
+    const watering = Number(this.form.watering);
+    const fertilizing = Number(this.form.fertilizing);
+    const ripeningDays = Number(this.form.ripeningDays);
+
+    if (
+      !Number.isFinite(watering) || watering < 0 || watering > 365 ||
+      !Number.isFinite(fertilizing) || fertilizing < 0 || fertilizing > 365 ||
+      !Number.isFinite(ripeningDays) || ripeningDays < 0 || ripeningDays > 3650
+    ) {
       return;
     }
 
-    const newPlant: Omit<Plant, 'id'> = {
+    const payload: Omit<Plant, 'id'> = {
       name: this.form.name.trim(),
       sort: this.form.sort.trim(),
       category: this.form.category,
       icon: this.form.icon,
-      watering: Number(this.form.watering) || 0,
-      fertilizing: Number(this.form.fertilizing) || 0,
-      ripeningDays: Number(this.form.ripeningDays) || 0
+      watering,
+      fertilizing,
+      ripeningDays
     };
 
-    this.gardenService.createPlant(newPlant).subscribe({
-      next: (created) => {
-        this.plants.update(list => [...list, created]);
-        this.catalog.update(cat => ({ ...cat, [created.id]: created }));
-        this.successMessage = `Растение «${created.name}» добавлено.`;
-        this.form = {
-          name: '',
-          sort: '',
-          category: 'Овощи',
-          icon: '🌱',
-          watering: 2,
-          fertilizing: 14,
-          ripeningDays: 60
-        };
-      },
-      error: (err) => {
-        console.error(err);
-        this.errorMessage = 'Не удалось добавить растение.';
-      }
-    });
-  }
+    const id = this.editingId();
 
-  deletePlant(plant: Plant) {
-    if (!confirm(`Удалить растение «${plant.name}» (${plant.sort}) из справочника?`)) return;
-
-    this.gardenService.deletePlant(plant.id).subscribe({
-      next: () => {
-        this.plants.update(list => list.filter(p => p.id !== plant.id));
-        this.catalog.update(cat => {
-          const copy = { ...cat };
-          delete copy[plant.id];
-          return copy;
-        });
-        this.successMessage = `Растение «${plant.name}» удалено.`;
-      },
-      error: (err) => {
-        console.error(err);
-        this.errorMessage = 'Не удалось удалить растение.';
-      }
-    });
-  }
-
-  deleteUser(user: User) {
-    if (user.login === 'admin') {
-      this.errorMessage = 'Нельзя удалить администратора.';
-      return;
+    if (id) {
+      this.gardenService.updatePlant(id, payload).subscribe({
+        next: (updated) => {
+          this.plants.update(list => list.map(p => p.id === id ? updated : p));
+          this.catalog.update(cat => ({ ...cat, [id]: updated }));
+          this.cancelEdit();
+        },
+        error: (err) => console.error(err)
+      });
+    } else {
+      this.gardenService.createPlant(payload).subscribe({
+        next: (created) => {
+          this.plants.update(list => [...list, created]);
+          this.catalog.update(cat => ({ ...cat, [created.id]: created }));
+          this.cancelEdit();
+        },
+        error: (err) => console.error(err)
+      });
     }
-    if (!confirm(`Удалить пользователя «${user.name}» (${user.login})?`)) return;
+  }
 
-    this.authService.deleteUser(user.id).subscribe({
-      next: () => {
-        this.users.update(list => list.filter(u => u.id !== user.id));
-        this.successMessage = `Пользователь «${user.name}» удалён.`;
-      },
-      error: (err) => {
-        console.error(err);
-        this.errorMessage = 'Не удалось удалить пользователя.';
-      }
-    });
+  askDeletePlant(plant: Plant) {
+    this.confirmAction.set({ type: 'plant', item: plant });
+  }
+
+  askDeleteUser(user: User) {
+    if (user.login === 'admin') return;
+    this.confirmAction.set({ type: 'user', item: user });
+  }
+
+  cancelConfirm() {
+    this.confirmAction.set(null);
+  }
+
+  confirmYes() {
+    const action = this.confirmAction();
+    if (!action) return;
+
+    if (action.type === 'plant') {
+      const plant: Plant = action.item;
+      this.gardenService.deletePlant(plant.id).subscribe({
+        next: () => {
+          this.plants.update(list => list.filter(p => p.id !== plant.id));
+          this.catalog.update(cat => {
+            const copy = { ...cat };
+            delete copy[plant.id];
+            return copy;
+          });
+        },
+        error: (err) => console.error(err)
+      });
+    } else {
+      const user: User = action.item;
+      this.authService.deleteUser(user.id).subscribe({
+        next: () => {
+          this.users.update(list => list.filter(u => u.id !== user.id));
+        },
+        error: (err) => console.error(err)
+      });
+    }
+
+    this.confirmAction.set(null);
   }
 }

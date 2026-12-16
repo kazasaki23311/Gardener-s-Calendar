@@ -1,4 +1,4 @@
-import { Component, input, output, computed } from '@angular/core';
+import { Component, input, output, computed, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Button } from '../../shared/components/button/button';
 import { DayEvents, Plant, UserPlant } from '../../shared/interfaces/interfaces';
@@ -20,6 +20,23 @@ export class BlockAction {
   actionToggled = output<{ plantId: string; action: 'watered' | 'fertilized'; on: boolean }>();
   plantDeleted = output<{ plantId: string; plantedAt: string }>();
   openAddModal = output<void>();
+
+  confirmDelete = signal<{ plantId: string; plantedAt: string; plantName: string } | null>(null);
+
+  onDelete(plantId: string, plantedAt: string, plantName: string) {
+    this.confirmDelete.set({ plantId, plantedAt, plantName });
+  }
+
+  cancelDelete() {
+    this.confirmDelete.set(null);
+  }
+
+  confirmDeleteYes() {
+    const data = this.confirmDelete();
+    if (!data) return;
+    this.plantDeleted.emit({ plantId: data.plantId, plantedAt: data.plantedAt });
+    this.confirmDelete.set(null);
+  }
 
   isSelected(plantId: string, action: 'watered' | 'fertilized'): boolean {
     return this.currentEvents()[action]?.includes(plantId) ?? false;
@@ -43,13 +60,6 @@ export class BlockAction {
     const dateStr = `${y}-${m}-${d}`;
 
     return dateStr >= plantedAt.split('T')[0];
-  }
-
-  onDelete(plantId: string, plantedAt: string, plantName: string) {
-    const confirmed = confirm(`Удалить "${plantName}" (посажено ${plantedAt})? Все события тоже удалятся.`);
-    if (confirmed) {
-      this.plantDeleted.emit({ plantId, plantedAt });
-    }
   }
 
   onOpenAdd() {

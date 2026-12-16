@@ -78,4 +78,20 @@
     }
   </div>
   <div class="action-footer"></div>
+  @if (confirmDelete(); as del) {
+    <div class="confirm-overlay" (click)="cancelDelete()">
+      <div class="confirm-box" (click)="$event.stopPropagation()">
+        <h4>Удалить растение?</h4>
+        <p>
+          Вы уверены, что хотите удалить <strong>{{ del.plantName }}</strong>
+          (посажено {{ del.plantedAt | date:'dd.MM.yy' }})?
+          Все отметки полива и удобрения тоже удалятся.
+        </p>
+        <div class="confirm-actions">
+          <main-button [title]="'Отмена'" [type_css]="'nav'" (onClick)="cancelDelete()"></main-button>
+          <main-button [title]="'Удалить'" [type_css]="'standart'" (onClick)="confirmDeleteYes()"></main-button>
+        </div>
+      </div>
+    </div>
+  }
 </div>

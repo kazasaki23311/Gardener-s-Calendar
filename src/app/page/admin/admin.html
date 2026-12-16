@@ -4,17 +4,8 @@
     <main-button [title]="'← В календарь'" [type_css]="'nav'" [routerLink]="'/calendar'"></main-button>
   </div>
 
-  @if (errorMessage) {
-    <div class="admin-alert error">{{ errorMessage }}</div>
-  }
-  @if (successMessage) {
-    <div class="admin-alert success">{{ successMessage }}</div>
-  }
-
-  <!-- Форма добавления -->
   <div class="admin-card">
-    <h3>Добавить растение</h3>
-
+    <h3>{{ editingId() ? 'Редактировать растение' : 'Добавить растение' }}</h3>
     <div class="admin-form">
       <div class="form-field">
         <label>Название</label>
@@ -42,23 +33,30 @@
       </div>
       <div class="form-field">
         <label>Полив (дней)</label>
-        <input type="number" [(ngModel)]="form.watering" min="0">
+        <input type="number" [(ngModel)]="form.watering" min="0" max="365" step="1" (keydown)="allowOnlyDigits($event)">
       </div>
       <div class="form-field">
         <label>Удобрение (дней)</label>
-        <input type="number" [(ngModel)]="form.fertilizing" min="0">
+        <input type="number" [(ngModel)]="form.fertilizing" min="0" max="365" step="1" (keydown)="allowOnlyDigits($event)">
       </div>
       <div class="form-field">
         <label>Созревание (дней)</label>
-        <input type="number" [(ngModel)]="form.ripeningDays" min="0">
+        <input type="number" [(ngModel)]="form.ripeningDays" min="0" max="3650" step="1" (keydown)="allowOnlyDigits($event)">
       </div>
       <div class="form-field form-actions">
-        <main-button [title]="'Добавить'" [type_css]="'standart'" [fullWidth]="true" (onClick)="addPlant()"></main-button>
+        @if (editingId()) {
+          <main-button [title]="'Отмена'" [type_css]="'nav'" (onClick)="cancelEdit()"></main-button>
+        }
+        <main-button
+          [title]="editingId() ? 'Сохранить' : 'Добавить'"
+          [type_css]="'standart'"
+          [fullWidth]="true"
+          (onClick)="savePlant()"
+        ></main-button>
       </div>
     </div>
   </div>
 
-  <!-- Справочник растений -->
   <div class="admin-card">
     <h3>Справочник растений ({{ plants().length }})</h3>
     <div class="plants-list">
@@ -69,7 +67,10 @@
           <span class="plant-sort">{{ plant.sort }}</span>
           <span class="plant-cat">{{ plant.category }}</span>
           <span class="plant-meta">💧 {{ plant.watering }}д / 🌿 {{ plant.fertilizing }}д / 🍅 {{ plant.ripeningDays }}д</span>
-          <button class="del-btn" (click)="deletePlant(plant)" title="Удалить растение">🗑️</button>
+          <div class="row-actions">
+            <button class="edit-btn" (click)="editPlant(plant)" title="Редактировать">✏️</button>
+            <button class="del-btn" (click)="askDeletePlant(plant)" title="Удалить">🗑️</button>
+          </div>
         </div>
       } @empty {
         <p class="empty">Растений нет.</p>
@@ -77,7 +78,6 @@
     </div>
   </div>
 
-  <!-- Пользователи -->
   <div class="admin-card">
     <h3>Пользователи ({{ users().length }})</h3>
     <div class="users-list">
@@ -88,7 +88,7 @@
             <span class="user-login">({{ u.login }})</span>
             <span class="user-email">{{ u.email || 'email не указан' }}</span>
             @if (u.login !== 'admin') {
-              <button class="del-user-btn" (click)="deleteUser(u)" title="Удалить пользователя">🗑️</button>
+              <button class="del-user-btn" (click)="askDeleteUser(u)" title="Удалить пользователя">🗑️</button>
             }
           </div>
 
@@ -110,3 +110,30 @@
     </div>
   </div>
 </div>
+
+@if (confirmAction(); as action) {
+  <div class="confirm-overlay" (click)="cancelConfirm()">
+    <div class="confirm-box" (click)="$event.stopPropagation()">
+      @if (action.type === 'plant') {
+        <h4>Удалить растение?</h4>
+        <p>
+          Вы уверены, что хотите удалить
+          <strong>{{ action.item.name }} ({{ action.item.sort }})</strong>
+          из справочника?
+        </p>
+      } @else {
+        <h4>Удалить пользователя?</h4>
+        <p>
+          Вы уверены, что хотите удалить пользователя
+          <strong>{{ action.item.name }} ({{ action.item.login }})</strong>?
+          Все его посадки и события тоже удалятся.
+        </p>
+      }
+
+      <div class="confirm-actions">
+        <main-button [title]="'Отмена'" [type_css]="'nav'" (onClick)="cancelConfirm()"></main-button>
+        <main-button [title]="'Удалить'" [type_css]="'standart'" (onClick)="confirmYes()"></main-button>
+      </div>
+    </div>
+  </div>
+}

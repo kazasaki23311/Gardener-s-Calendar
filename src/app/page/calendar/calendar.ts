@@ -169,15 +169,13 @@ export class Calendar implements OnInit {
   myPlantsInfo = computed(() => {
     const plants = this.user()?.plants ?? [];
     const catalog = this.plantsCatalog();
-
-    return [...plants].sort((a, b) => {
-      const nameA = catalog[a.plantId]?.name ?? a.plantId;
-      const nameB = catalog[b.plantId]?.name ?? b.plantId;
-
-      if (nameA.localeCompare(nameB) !== 0) {
-        return nameA.localeCompare(nameB);
-      }
-      return new Date(a.plantedAt).getTime() - new Date(b.plantedAt).getTime();
-    });
+    return [...plants]
+      .filter(p => catalog[p.plantId])
+      .sort((a, b) => {
+        const nameA = catalog[a.plantId]?.name ?? a.plantId;
+        const nameB = catalog[b.plantId]?.name ?? b.plantId;
+        if (nameA.localeCompare(nameB) !== 0) return nameA.localeCompare(nameB);
+        return new Date(a.plantedAt).getTime() - new Date(b.plantedAt).getTime();
+      });
   });
 }

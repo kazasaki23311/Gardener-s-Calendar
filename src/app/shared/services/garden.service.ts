@@ -18,6 +18,10 @@ export class GardenService {
     return this.http.post<Plant>(`${this.apiUrl}/plants`, plant);
   }
 
+  updatePlant(id: string, patch: Partial<Plant>): Observable<Plant> {
+    return this.http.patch<Plant>(`${this.apiUrl}/plants/${id}`, patch);
+  }
+
   deletePlant(id: string): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/plants/${id}`);
   }
