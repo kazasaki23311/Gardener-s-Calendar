@@ -8,7 +8,7 @@ import { Plant, User } from '../interfaces/interfaces';
 })
 export class GardenService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000';
+  private apiUrl = 'https://database-bv37.onrender.com';
 
   getPlants(): Observable<Plant[]> {
     return this.http.get<Plant[]>(`${this.apiUrl}/plants`);
