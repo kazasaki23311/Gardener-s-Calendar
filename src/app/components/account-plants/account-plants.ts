@@ -19,4 +19,5 @@ export class AccountPlantsComponent {
   searchChanged = output<string>();
   categoryChanged = output<string>();
   toggleDates = output<string>();
+  deletePlanting = output<{ plantId: string; date: string }>();
 }

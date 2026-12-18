@@ -43,6 +43,24 @@
         <label>Созревание (дней)</label>
         <input type="number" [(ngModel)]="form.ripeningDays" min="0" max="3650" step="1" (keydown)="allowOnlyDigits($event)">
       </div>
+      <div class="form-field">
+        <label>Периодичность</label>
+        <div class="radio-group">
+          <label class="radio-item">
+            <input type="radio" name="periodic" [value]="false" [(ngModel)]="form.isPeriodic">
+            <span>Один раз</span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="periodic" [value]="true" [(ngModel)]="form.isPeriodic">
+            <span>Периодически</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>Название действия (вместо «Собрать урожай»)</label>
+        <input type="text" [(ngModel)]="form.actionLabel" placeholder="Сбор урожая / Покос">
+      </div>
       <div class="form-field form-actions">
         @if (editingId()) {
           <main-button [title]="'Отмена'" [type_css]="'nav'" (onClick)="cancelEdit()"></main-button>
@@ -66,7 +84,12 @@
           <span class="plant-name">{{ plant.name }}</span>
           <span class="plant-sort">{{ plant.sort }}</span>
           <span class="plant-cat">{{ plant.category }}</span>
-          <span class="plant-meta">💧 {{ plant.watering }}д / 🌿 {{ plant.fertilizing }}д / 🍅 {{ plant.ripeningDays }}д</span>
+          <span class="plant-meta">
+            💧 {{ plant.watering }}д / 🌿 {{ plant.fertilizing }}д / 🍅 {{ plant.ripeningDays }}д
+            @if (plant.isPeriodic) { / 🔁 периодически }
+            @if (plant.actionLabel) { / {{ plant.actionLabel }} }
+          </span>
+
           <div class="row-actions">
             <button class="edit-btn" (click)="editPlant(plant)" title="Редактировать">✏️</button>
             <button class="del-btn" (click)="askDeletePlant(plant)" title="Удалить">🗑️</button>

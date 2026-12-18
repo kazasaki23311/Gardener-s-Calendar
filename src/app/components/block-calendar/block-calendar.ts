@@ -14,23 +14,44 @@ export class BlockCalendar {
   plantsCatalog = input<Record<string, Plant>>({});
 
   selectedDay = signal<number | null>(null);
+  selectedDate = signal<Date | null>(null);
   daySelected = output<Date>();
 
   currentDate = signal(new Date());
   weekDays = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС'];
 
-  monthName = computed(() => {
-    const date = this.currentDate();
-    const raw = new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' }).format(date);
-    let result = raw.charAt(0).toUpperCase() + raw.slice(1);
-    result = result.replace(' г.', '');
-    return result;
+  monthsToShow = signal(12);
+
+  months = computed<Date[]>(() => {
+    const base = this.currentDate();
+    const count = this.monthsToShow();
+    return Array.from({ length: count }, (_, i) =>
+      new Date(base.getFullYear(), base.getMonth() + i, 1)
+    );
   });
 
-  daysInMonth = computed<(number | null)[]>(() => {
+  prevMonth() { this.shiftMonth(-1); }
+  nextMonth() { this.shiftMonth(1); }
+  goToToday() {
+    this.currentDate.set(new Date());
+    this.selectedDay.set(null);
+    this.selectedDate.set(null);
+  }
+
+  private shiftMonth(delta: number) {
     const d = this.currentDate();
-    const y = d.getFullYear();
-    const m = d.getMonth();
+    this.currentDate.set(new Date(d.getFullYear(), d.getMonth() + delta, 1));
+  }
+
+  monthNameFor(date: Date): string {
+    const raw = new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' }).format(date);
+    let result = raw.charAt(0).toUpperCase() + raw.slice(1);
+    return result.replace(' г.', '');
+  }
+
+  daysInMonthFor(date: Date): (number | null)[] {
+    const y = date.getFullYear();
+    const m = date.getMonth();
     const daysCount = new Date(y, m + 1, 0).getDate();
     let firstDay = new Date(y, m, 1).getDay();
     if (firstDay === 0) firstDay = 7;
@@ -38,80 +59,86 @@ export class BlockCalendar {
       ...Array<null>(firstDay - 1).fill(null),
       ...Array.from({ length: daysCount }, (_, i) => i + 1),
     ];
-  });
+  }
 
-  dayViews = computed(() => {
-    const views: Record<number, {
-      watered: string[];
-      fertilized: string[];
-      planted: string[];
-      harvested: string[];
-    }> = {};
+  dayViewsFor(monthDate: Date, day: number) {
+    const target = new Date(monthDate.getFullYear(), monthDate.getMonth(), day);
+    const key = this.fmt(target);
 
     const events = this.user()?.events ?? {};
     const catalog = this.plantsCatalog();
     const userPlants = this.user()?.plants ?? [];
 
-    const planted: Record<string, string[]> = {};
-    for (const up of userPlants) {
-      (planted[up.plantedAt] ??= []).push(up.plantId);
-    }
+    const planted: string[] = [];
+    const harvested: string[] = [];
 
-    const harvested: Record<string, string[]> = {};
+    const targetDate = new Date(monthDate.getFullYear(), monthDate.getMonth(), day);
+    targetDate.setHours(0, 0, 0, 0);
+
     for (const up of userPlants) {
-      const plantInfo = catalog[up.plantId];
-      if (!plantInfo || !plantInfo.ripeningDays) continue;
+      if (up.plantedAt === key) planted.push(up.plantId);
+
+      const info = catalog[up.plantId];
+      if (!info || !info.ripeningDays) continue;
 
       const plantedDate = new Date(up.plantedAt);
-      plantedDate.setDate(plantedDate.getDate() + plantInfo.ripeningDays);
+      plantedDate.setHours(0, 0, 0, 0);
+      const diffDays = Math.floor((targetDate.getTime() - plantedDate.getTime()) / 86400000);
 
-      const harvestDateStr = this.fmt(plantedDate);
-
-      (harvested[harvestDateStr] ??= []).push(up.plantId);
+      if (info.isPeriodic) {
+        if (diffDays > 0 && diffDays % info.ripeningDays === 0) {
+          harvested.push(up.plantId);
+        }
+      } else {
+        if (diffDays === info.ripeningDays) {
+          harvested.push(up.plantId);
+        }
+      }
     }
 
-    for (const day of this.daysInMonth()) {
-      if (day === null) continue;
-      const date = this.fmt(this.dayDate(day));
-      const ev = events[date] ?? {};
-
-      views[day] = {
-        watered: ev.watered ?? [],
-        fertilized: ev.fertilized ?? [],
-        planted: planted[date] ?? [],
-        harvested: harvested[date] ?? [],
-      };
-    }
-    return views;
-  });
-
-  // Навигация
-  prevMonth() { this.shiftMonth(-1); }
-  nextMonth() { this.shiftMonth(1); }
-  goToToday() { this.currentDate.set(new Date()); }
-
-  private shiftMonth(delta: number) {
-    const d = this.currentDate();
-    this.currentDate.set(new Date(d.getFullYear(), d.getMonth() + delta, 1));
+    const ev = events[key] ?? {};
+    return {
+      watered: ev.watered ?? [],
+      fertilized: ev.fertilized ?? [],
+      planted,
+      harvested,
+    };
   }
 
-  onDayClick(day: number | null) {
+  onDayClick(monthDate: Date, day: number | null) {
     if (day === null) return;
+    const target = new Date(monthDate.getFullYear(), monthDate.getMonth(), day);
     this.selectedDay.set(day);
-    this.daySelected.emit(this.dayDate(day));
+    this.selectedDate.set(target);
+    this.daySelected.emit(target);
   }
 
   clearSelection() {
     this.selectedDay.set(null);
+    this.selectedDate.set(null);
   }
 
-  private fmt(date: Date): string {
-    return `${date.getFullYear()}-${(date.getMonth() + 1).toString().padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')}`;
+  isSelected(monthDate: Date, day: number | null): boolean {
+    if (day === null) return false;
+    const sel = this.selectedDate();
+    if (!sel) return false;
+    return (
+      sel.getFullYear() === monthDate.getFullYear() &&
+      sel.getMonth() === monthDate.getMonth() &&
+      sel.getDate() === day
+    );
   }
 
-  private dayDate(day: number): Date {
-    const d = this.currentDate();
-    return new Date(d.getFullYear(), d.getMonth(), day);
+  isWeekend(monthDate: Date, day: number | null): boolean {
+    if (day === null) return false;
+    const d = new Date(monthDate.getFullYear(), monthDate.getMonth(), day).getDay();
+    return d === 0 || d === 6;
+  }
+
+  isToday(monthDate: Date, day: number | null): boolean {
+    if (day === null) return false;
+    const d = new Date(monthDate.getFullYear(), monthDate.getMonth(), day);
+    return d.toDateString() === new Date().toDateString();
   }
 
   getEventTitle(type: string, ids: string[]): string {
@@ -121,13 +148,7 @@ export class BlockCalendar {
     return `${type}: ${names[0]}, ${names[1]} и еще ${names.length - 2}`;
   }
 
-  isWeekend(day: number | null): boolean {
-    if (day === null) return false;
-    const d = this.dayDate(day).getDay();
-    return d === 0 || d === 6;
-  }
-
-  isToday(day: number | null): boolean {
-    return day !== null && this.dayDate(day).toDateString() === new Date().toDateString();
+  private fmt(date: Date): string {
+    return `${date.getFullYear()}-${(date.getMonth() + 1).toString().padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')}`;
   }
 }

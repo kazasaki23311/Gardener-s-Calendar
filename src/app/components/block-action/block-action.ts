@@ -17,7 +17,7 @@ export class BlockAction {
   plans = input<{ watering: string[], fertilizing: string[], harvest: string[] }>({ watering: [], fertilizing: [], harvest: [] });
 
   close = output<void>();
-  actionToggled = output<{ plantId: string; action: 'watered' | 'fertilized'; on: boolean }>();
+  actionToggled = output<{ plantId: string; action: 'watered' | 'fertilized' | 'harvested'; on: boolean }>();
   plantDeleted = output<{ plantId: string; plantedAt: string }>();
   openAddModal = output<void>();
 
@@ -38,11 +38,11 @@ export class BlockAction {
     this.confirmDelete.set(null);
   }
 
-  isSelected(plantId: string, action: 'watered' | 'fertilized'): boolean {
+  isSelected(plantId: string, action: 'watered' | 'fertilized' | 'harvested'): boolean {
     return this.currentEvents()[action]?.includes(plantId) ?? false;
   }
 
-  toggle(plantId: string, action: 'watered' | 'fertilized') {
+  toggle(plantId: string, action: 'watered' | 'fertilized' | 'harvested') {
     const currentlyOn = this.isSelected(plantId, action);
     this.actionToggled.emit({ plantId, action, on: !currentlyOn });
   }
@@ -77,5 +77,21 @@ export class BlockAction {
   getPlantNames(ids: string[]): string {
     const uniqueIds = [...new Set(ids)];
     return uniqueIds.map(id => this.getPlantName(id)).join(', ');
+  }
+
+  getActionLabel(plantId: string): string {
+    return this.plantsCatalog()[plantId]?.actionLabel || 'Собрать урожай';
+  }
+
+  getHarvestActions(ids: string[]): { label: string; names: string }[] {
+    const groups = new Map<string, string[]>();
+    for (const id of ids) {
+      const label = this.getActionLabel(id);
+      (groups.get(label) ?? groups.set(label, []).get(label)!).push(id);
+    }
+    return [...groups.entries()].map(([label, plantIds]) => ({
+      label,
+      names: this.getPlantNames(plantIds),
+    }));
   }
 }

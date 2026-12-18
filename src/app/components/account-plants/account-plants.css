@@ -134,6 +134,29 @@
   font-weight: 500;
 }
 
+.date-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.date-delete-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  opacity: 0.6;
+  transition: 0.2s;
+}
+
+.date-delete-btn:hover {
+  opacity: 1;
+  transform: scale(1.15);
+  color: #d93025;
+}
+
+
+
 @media (max-width: 768px) {
   .plants-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
   .plant-card { padding: 12px; }

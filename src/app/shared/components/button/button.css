@@ -92,6 +92,12 @@ button:hover {
   color: #388e3c;
 }
 
+.btn-round.active-harvest {
+  background: #fff3e0;
+  border-color: #ffb74d;
+  color: #e65100;
+}
+
 .btn-round.delete {
   background: #ffebee;
   border-color: #ffcdd2;

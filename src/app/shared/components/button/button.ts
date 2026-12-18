@@ -14,7 +14,7 @@ export class Button {
   @Input() routerLink: string | null = null;
   @Input() disabled: boolean = false;
   @Input() active: boolean = false;
-  @Input() activeType: 'water' | 'fert' | null = null;
+  @Input() activeType: 'water' | 'fert' | 'harvest' | null = null;
   @Input() fullWidth: boolean = false;
   @Output() onClick = new EventEmitter<void>();
   buttonClass(): string {

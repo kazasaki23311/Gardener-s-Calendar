@@ -14,14 +14,19 @@
     @if (plans().watering.length > 0 || plans().fertilizing.length > 0 || plans().harvest.length > 0) {
       <div class="plans-today">
         <h4>📋 Планы на сегодня:</h4>
+
         @if (plans().watering.length > 0) {
           <div class="plan-item">💧 Полить: {{ getPlantNames(plans().watering) }}</div>
         }
+
         @if (plans().fertilizing.length > 0) {
           <div class="plan-item">🌱 Удобрить: {{ getPlantNames(plans().fertilizing) }}</div>
         }
+
         @if (plans().harvest.length > 0) {
-          <div class="plan-item harvest">🍅 Собрать урожай: {{ getPlantNames(plans().harvest) }}</div>
+          @for (group of getHarvestActions(plans().harvest); track group.label) {
+            <div class="plan-item harvest">🍅 {{ group.label }}: {{ group.names }}</div>
+          }
         }
       </div>
     }
@@ -39,7 +44,7 @@
       <div class="action-list">
         @for (up of visiblePlants(); track up.plantId + '_' + up.plantedAt) {
           <div class="action-row"
-               [class.need-action]="plans().watering.includes(up.plantId) || plans().fertilizing.includes(up.plantId)">
+               [class.need-action]="plans().watering.includes(up.plantId) || plans().fertilizing.includes(up.plantId) || plans().harvest.includes(up.plantId)">
             <div class="plant-info">
               <span class="plant-name">{{ getPlantName(up.plantId) }}</span>
               <span class="plant-name"> - посажено {{ up.plantedAt | date:'dd.MM.yy' }}</span>
@@ -54,6 +59,7 @@
                   [activeType]="'water'"
                   (onClick)="toggle(up.plantId, 'watered')"
                 ></main-button>
+
                 <main-button
                   [title]="'🌱'"
                   [type_css]="'round'"
@@ -61,11 +67,20 @@
                   [activeType]="'fert'"
                   (onClick)="toggle(up.plantId, 'fertilized')"
                 ></main-button>
+
+                <main-button
+                  [title]="'✅'"
+                  [type_css]="'round'"
+                  [active]="isSelected(up.plantId, 'harvested')"
+                  [activeType]="'harvest'"
+                  (onClick)="toggle(up.plantId, 'harvested')"
+                ></main-button>
               } @else {
-                <span style="font-size: 11px; color: #aaa; width: 106px; text-align: center;">
+                <span style="font-size: 11px; color: #aaa; width: 150px; text-align: center;">
                   Еще не посажено
                 </span>
               }
+
               <main-button
                 [title]="'🗑️'"
                 [type_css]="'round'"

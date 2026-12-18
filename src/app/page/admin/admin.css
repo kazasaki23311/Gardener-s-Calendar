@@ -253,3 +253,25 @@
     flex-direction: column;
   }
 }
+
+
+.radio-group {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+}
+
+.radio-item input[type="radio"] {
+  accent-color: #D56989;
+  cursor: pointer;
+}

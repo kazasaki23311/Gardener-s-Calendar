@@ -8,7 +8,9 @@
       "icon": "🍅",
       "watering": 2,
       "fertilizing": 14,
-      "ripeningDays": 90
+      "ripeningDays": 90,
+      "isPeriodic": false,
+      "actionLabel": "Собрать урожай"
     },
     {
       "id": "p2",
@@ -18,7 +20,9 @@
       "icon": "🥒",
       "watering": 1,
       "fertilizing": 10,
-      "ripeningDays": 50
+      "ripeningDays": 50,
+      "isPeriodic": false,
+      "actionLabel": "Собрать урожай"
     },
     {
       "id": "p3",
@@ -28,7 +32,10 @@
       "icon": "🌸",
       "watering": 3,
       "fertilizing": 20,
-      "ripeningDays": 60
+      "ripeningDays": 60,
+      "event": "постричь газон",
+      "isPeriodic": false,
+      "actionLabel": "Собрать урожай"
     },
     {
       "id": "p4",
@@ -38,7 +45,9 @@
       "icon": "🌿",
       "watering": 2,
       "fertilizing": 15,
-      "ripeningDays": 40
+      "ripeningDays": 40,
+      "isPeriodic": false,
+      "actionLabel": "Собрать урожай"
     },
     {
       "id": "p5",
@@ -48,27 +57,66 @@
       "icon": "🍓",
       "watering": 2,
       "fertilizing": 14,
-      "ripeningDays": 50 }
+      "ripeningDays": 50,
+      "isPeriodic": false,
+      "actionLabel": "Собрать урожай"
+    }
   ],
   "users": [
     {
       "login": "ivan",
       "password": "abc12345",
-      "name": "ivan",
+      "name": "Иван",
       "email": "ivan@gmail.com",
       "plants": [
-        { "plantId": "p1", "plantedAt": "2026-12-10" },
-        { "plantId": "p3", "plantedAt": "2026-12-10" },
-        { "plantId": "p2", "plantedAt": "2026-12-08" },
-        { "plantId": "p4", "plantedAt": "2026-12-08" },
-        { "plantId": "p2", "plantedAt": "2026-12-10" },
-        { "plantId": "p2", "plantedAt": "2026-12-09" },
-        { "plantId": "p4", "plantedAt": "2026-12-24" },
-        { "plantId": "p1", "plantedAt": "2026-12-15" },
-        { "plantId": "p2", "plantedAt": "2026-12-15" },
-        { "plantId": "p3", "plantedAt": "2026-12-15" },
-        { "plantId": "p4", "plantedAt": "2026-12-15" },
-        { "plantId": "p5", "plantedAt": "2026-12-15" }
+        {
+          "plantId": "p1",
+          "plantedAt": "2026-12-10"
+        },
+        {
+          "plantId": "p3",
+          "plantedAt": "2026-12-10"
+        },
+        {
+          "plantId": "p2",
+          "plantedAt": "2026-12-08"
+        },
+        {
+          "plantId": "p4",
+          "plantedAt": "2026-12-08"
+        },
+        {
+          "plantId": "p2",
+          "plantedAt": "2026-12-10"
+        },
+        {
+          "plantId": "p2",
+          "plantedAt": "2026-12-09"
+        },
+        {
+          "plantId": "p4",
+          "plantedAt": "2026-12-24"
+        },
+        {
+          "plantId": "p1",
+          "plantedAt": "2026-12-15"
+        },
+        {
+          "plantId": "p2",
+          "plantedAt": "2026-12-15"
+        },
+        {
+          "plantId": "p3",
+          "plantedAt": "2026-12-15"
+        },
+        {
+          "plantId": "p4",
+          "plantedAt": "2026-12-15"
+        },
+        {
+          "plantId": "p5",
+          "plantedAt": "2026-12-15"
+        }
       ],
       "events": {},
       "id": "8FCIERNK6h4"
@@ -79,32 +127,78 @@
       "name": "Юля",
       "email": "example@gmail.com",
       "plants": [
-        { "plantId": "p1", "plantedAt": "2026-12-03" },
-        { "plantId": "p2", "plantedAt": "2026-12-03" },
-        { "plantId": "p3", "plantedAt": "2026-12-03" },
-        { "plantId": "p2", "plantedAt": "2026-12-08" },
-        { "plantId": "p4", "plantedAt": "2026-12-08" },
-        { "plantId": "p5", "plantedAt": "2026-12-09" },
-        { "plantId": "p5", "plantedAt": "2026-12-10" }
+        {
+          "plantId": "p1",
+          "plantedAt": "2026-12-03"
+        },
+        {
+          "plantId": "p2",
+          "plantedAt": "2026-12-03"
+        },
+        {
+          "plantId": "p3",
+          "plantedAt": "2026-12-03"
+        },
+        {
+          "plantId": "p2",
+          "plantedAt": "2026-12-08"
+        },
+        {
+          "plantId": "p4",
+          "plantedAt": "2026-12-08"
+        },
+        {
+          "plantId": "p5",
+          "plantedAt": "2026-12-09"
+        },
+        {
+          "plantId": "p5",
+          "plantedAt": "2026-12-10"
+        }
       ],
       "events": {
         "2027-02-17": {
-          "watered": ["p2", "p3", "p4"],
-          "fertilized": ["p4", "p2", "p1"]
+          "watered": [
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "fertilized": [
+            "p4",
+            "p2",
+            "p1"
+          ]
         },
         "2026-12-17": {
-          "watered": ["p1"]
+          "watered": [
+            "p1"
+          ]
         },
         "2026-12-09": {
-          "fertilized": ["p5"],
-          "watered": ["p2", "p5"]
+          "fertilized": [
+            "p5"
+          ],
+          "watered": [
+            "p2",
+            "p5"
+          ]
         },
         "2026-12-11": {
-          "watered": ["p5", "p2"]
+          "watered": [
+            "p5",
+            "p2"
+          ]
         },
         "2026-12-24": {
-          "watered": ["p4", "p5", "p2", "p3"],
-          "fertilized": ["p5"]
+          "watered": [
+            "p4",
+            "p5",
+            "p2",
+            "p3"
+          ],
+          "fertilized": [
+            "p5"
+          ]
         }
       },
       "id": "9atWth57np8"
@@ -114,7 +208,12 @@
       "password": "admadmadm",
       "name": "Админ",
       "email": "admin@example.com",
-      "plants": [],
+      "plants": [
+        {
+          "plantId": "2RFpl6wNu1M",
+          "plantedAt": "2026-12-08"
+        }
+      ],
       "events": {},
       "id": "0PRpgweZeVQ"
     }

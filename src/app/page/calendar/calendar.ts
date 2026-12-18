@@ -28,13 +28,14 @@ export class Calendar implements OnInit {
   selectedDayEvents = computed<DayEvents>(() => {
     const date = this.selectedDate();
     const u = this.user();
-    if (!date || !u) return { watered: [], fertilized: [] };
+    if (!date || !u) return { watered: [], fertilized: [], harvested: [] };
     const dateStr = this.fmt(date);
-    const events = u.events[dateStr] ?? { watered: [], fertilized: [] };
+    const events = u.events[dateStr] ?? { watered: [], fertilized: [], harvested: [] };
     const plantsAtThisDate = u.plants.filter(p => p.plantedAt <= dateStr);
     return {
       watered: (events.watered ?? []).filter(id => plantsAtThisDate.some(p => p.plantId === id)),
       fertilized: (events.fertilized ?? []).filter(id => plantsAtThisDate.some(p => p.plantId === id)),
+      harvested: (events.harvested ?? []).filter(id => plantsAtThisDate.some(p => p.plantId === id)),
     };
   });
 
@@ -46,9 +47,10 @@ export class Calendar implements OnInit {
     if (!date) return plans;
 
     const dateStr = this.fmt(date);
-    const dayEvents = this.user()?.events[dateStr] ?? {};
+    const dayEvents: DayEvents = this.user()?.events[dateStr] ?? { watered: [], fertilized: [], harvested: [] };
     const wateredSet = new Set(dayEvents.watered ?? []);
     const fertilizedSet = new Set(dayEvents.fertilized ?? []);
+    const harvestedSet = new Set(dayEvents.harvested ?? []);
 
     const current = new Date(date);
     current.setHours(0, 0, 0, 0);
@@ -67,8 +69,14 @@ export class Calendar implements OnInit {
       if (plantInfo.fertilizing > 0 && diffDays % plantInfo.fertilizing === 0 && !fertilizedSet.has(up.plantId)) {
         plans.fertilizing.push(up.plantId);
       }
-      if (plantInfo.ripeningDays > 0 && diffDays === plantInfo.ripeningDays) {
-        plans.harvest.push(up.plantId);
+      if (plantInfo.ripeningDays > 0) {
+        const isHarvestDay = plantInfo.isPeriodic
+          ? diffDays > 0 && diffDays % plantInfo.ripeningDays === 0
+          : diffDays === plantInfo.ripeningDays;
+
+        if (isHarvestDay && !harvestedSet.has(up.plantId)) {
+          plans.harvest.push(up.plantId);
+        }
       }
     }
     return plans;
@@ -104,7 +112,7 @@ export class Calendar implements OnInit {
     this.isAddOpen.set(false);
   }
 
-  onActionToggled(event: { plantId: string; action: 'watered' | 'fertilized'; on: boolean }) {
+  onActionToggled(event: { plantId: string; action: 'watered' | 'fertilized' | 'harvested'; on: boolean }) {
     const sel = this.selectedDate();
     const u = this.user();
     if (!sel || !u) return;
@@ -115,7 +123,7 @@ export class Calendar implements OnInit {
     if (set.size) day[event.action] = [...set];
     else delete day[event.action];
     const events = { ...u.events };
-    if (day.watered?.length || day.fertilized?.length) {
+    if (day.watered?.length || day.fertilized?.length || day.harvested?.length) {
       events[date] = day;
     } else {
       delete events[date];

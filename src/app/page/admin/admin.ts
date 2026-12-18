@@ -30,7 +30,9 @@ export class Admin implements OnInit {
     icon: '🌱',
     watering: 0,
     fertilizing: 0,
-    ripeningDays: 0
+    ripeningDays: 0,
+    isPeriodic: false,
+    actionLabel: ''
   };
 
   editingId = signal<string | null>(null);
@@ -91,7 +93,9 @@ export class Admin implements OnInit {
       icon: plant.icon || '🌱',
       watering: plant.watering,
       fertilizing: plant.fertilizing,
-      ripeningDays: plant.ripeningDays
+      ripeningDays: plant.ripeningDays,
+      isPeriodic: plant.isPeriodic ?? false,
+      actionLabel: plant.actionLabel ?? ''
     };
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -105,7 +109,9 @@ export class Admin implements OnInit {
       icon: '🌱',
       watering: 2,
       fertilizing: 14,
-      ripeningDays: 60
+      ripeningDays: 60,
+      isPeriodic: false,
+      actionLabel: ''
     };
   }
 
@@ -131,7 +137,9 @@ export class Admin implements OnInit {
       icon: this.form.icon,
       watering,
       fertilizing,
-      ripeningDays
+      ripeningDays,
+      isPeriodic: !!this.form.isPeriodic,
+      actionLabel: this.form.actionLabel.trim()
     };
 
     const id = this.editingId();

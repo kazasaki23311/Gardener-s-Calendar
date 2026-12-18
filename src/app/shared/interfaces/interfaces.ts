@@ -7,6 +7,8 @@ export interface Plant {
   watering: number;
   fertilizing: number;
   ripeningDays: number;
+  isPeriodic: boolean;
+  actionLabel: string;
 }
 
 export interface UserPlant {
@@ -15,8 +17,9 @@ export interface UserPlant {
 }
 
 export interface DayEvents {
-  watered?: string[];
-  fertilized?: string[];
+  watered: string[];
+  fertilized: string[];
+  harvested?: string[];
 }
 
 export interface User {

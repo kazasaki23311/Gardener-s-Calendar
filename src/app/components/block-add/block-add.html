@@ -51,3 +51,11 @@
 
   </div>
 </div>
+
+@if (isAuthModalOpen()) {
+  <app-modal
+    title="Требуется вход"
+    message="Чтобы посадить растение, нужно войти в аккаунт."
+    (close)="isAuthModalOpen.set(false)">
+  </app-modal>
+}
