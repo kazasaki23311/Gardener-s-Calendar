@@ -33,9 +33,8 @@
       "watering": 3,
       "fertilizing": 20,
       "ripeningDays": 60,
-      "event": "постричь газон",
       "isPeriodic": false,
-      "actionLabel": "Собрать урожай"
+      "actionLabel": "Цветы выросли"
     },
     {
       "id": "p4",
